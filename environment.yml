@@ -1,0 +1,13 @@
+name: devoir_2
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - fastqc
+  - cutadapt
+  - bwa
+  - samtools
+  - bcftools
+  - snpeff
+  - parallel

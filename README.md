@@ -21,10 +21,10 @@ Devoir_2_BVG7003/
 ├── .gitignore
 ├── LICENSE
 ├── README.md
+├── environment.yml
 ├── Script/
 │   └── Pipeline.sh
 ├── Tools/
-│   ├── Tools_installation.md
 │   └── sabre/
 ├── input_data/
 │   └── GBS_data/
@@ -81,9 +81,15 @@ Tous les outils (`fastqc`, `sabre`, `cutadapt`, `bwa`, `samtools`, `bcftools`, `
 
 2. **Créer et activer l'environnement Conda `devoir_2` :**
    ```bash
+   conda env create -f environment.yml
+   conda activate devoir_2
+   ```
+   *S'il y a un problème, lancez la commande manuelle :*
+   ```bash
    conda create -n devoir_2 -c conda-forge -c bioconda fastqc cutadapt bwa samtools bcftools snpeff parallel
    conda activate devoir_2
    ```
+
 
 3. **Installer Sabre manuellement** *(non disponible sur Bioconda pour `osx-arm64` — voir [Sabre](https://github.com/najoshi/sabre))* :
    ```bash
