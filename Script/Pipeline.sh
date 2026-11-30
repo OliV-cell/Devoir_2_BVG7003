@@ -3,16 +3,20 @@
 # Pipeline automatisé d'appel et d'annotation de variants (NGS / GBS)
 # Ce script enchaîne automatiquement le contrôle de qualité, le démultiplexage,
 # le nettoyage, l'alignement, le post-traitement BAM, l'appel de variants (VCF)
-# et l'annotation fonctionnelle (SnpEff) dans un seul flux reproductible.
+# et l'annotation fonctionnelle optionnelle (SnpEff) dans un seul flux reproductible.
 # ==============================================================================
 
 # Mode strict : arrête le script immédiatement en cas d'erreur (-e), de variable
 # non définie (-u) ou d'échec dans un pipe (-o pipefail).
+# nullglob évite qu'un motif sans correspondance (*.fq / *.fastq) soit traité littéralement.
 set -euo pipefail
+shopt -s nullglob
 
-# Charge le hook Conda dans ce sous-shell Bash puis active l'environnement dédié
-eval "$(conda shell.bash hook)"
-conda activate devoir_2
+# Vérification des 4 arguments obligatoires
+if (( $# < 4 )); then
+    echo "Usage : $0 <lectures.fq.gz> <reference.fa> <barcodes.txt> <sabre> [adaptateur] [base_snpeff]" >&2
+    exit 1
+fi
 
 # ------------------------------------------------------------------------------
 # Détection automatique du nombre de cœurs CPU (multiplateforme)
@@ -46,7 +50,7 @@ fi
 # Exemple :
 # ./Script/Pipeline.sh input_data/GBS_data/FC20150701_1.fq.gz \
 #   input_data/GBS_data/Gmax_275_v2.0.fa input_data/GBS_data/FC20150701_1.txt \
-#   Tools/sabre/sabre AGATCGGAA Glycine_max
+#   sabre AGATCGGAA Glycine_max
 # ------------------------------------------------------------------------------
 abs_path() {
     echo "$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
@@ -63,9 +67,9 @@ else
     SABRE="$4"
 fi
 
-# Adaptateur Illumina ($5) et base de données SnpEff ($6) — valeurs par défaut modifiables au besoin
+# Adaptateur Illumina ($5) et base de données SnpEff optionnelle ($6, vide par défaut)
 ADAPTER="${5:-AGATCGGAA}"
-SNPEFF_DB="${6:-Glycine_max}"
+SNPEFF_DB="${6:-}"
 
 # ------------------------------------------------------------------------------
 # Préparation de l'arborescence à la racine du projet (en dehors de Script/)
@@ -102,7 +106,7 @@ echo "Fichier FASTQ       : $FASTQ"
 echo "Génome de référence : $REF"
 echo "Codes-barres        : $BARCODES"
 echo "Adaptateur          : $ADAPTER"
-echo "Base SnpEff         : $SNPEFF_DB"
+echo "Base SnpEff         : ${SNPEFF_DB:-Aucune (étape 8 ignorée)}"
 echo "Journal (log)       : $LOG_FILE"
 
 # ------------------------------------------------------------------------------
@@ -116,8 +120,8 @@ fastqc -t "$CPU" --outdir "${QC_RAW_DIR}" "$FASTQ"
 
 # ------------------------------------------------------------------------------
 # 2. Démultiplexage des codes-barres (Sabre)
-# Rôle : séparer les lectures regroupées en un fichier .fq par échantillon
-# selon la table de codes-barres (-b) et retirer le code-barres en 5'.
+# Rôle : séparer les lectures regroupées en un fichier par échantillon selon la
+# table de codes-barres (-b) et retirer le code-barres en 5'.
 # Les lectures non reconnues sont isolées dans output/unknown.fq (-u).
 # ------------------------------------------------------------------------------
 echo "=============================================="
@@ -135,8 +139,8 @@ echo "2. Démultiplexage des codes-barres (Sabre)"
 # ------------------------------------------------------------------------------
 echo "=============================================="
 echo "3. Coupure des adaptateurs et filtrage (Cutadapt)"
-for file in "${DEMUX_DIR}"/*.fq; do
-    sample="$(basename "$file" .fq)"
+for file in "${DEMUX_DIR}"/*.{fq,fastq}; do
+    sample="$(basename "${file%.*}")"
     cutadapt -j "$CPU" -a "$ADAPTER" -q 20 -m 50 -o "${TRIMMED_DIR}/${sample}.fastq" "$file"
 done
 
@@ -197,15 +201,22 @@ bcftools mpileup -Ob -f "$REF" -o "${OUTPUT_DIR}/variants.bcf" "${BAM_DIR}"/*.so
 bcftools call -mv -Ov -o "${RESULTS_DIR}/variants.vcf" "${OUTPUT_DIR}/variants.bcf"
 
 # ------------------------------------------------------------------------------
-# 8. Annotation fonctionnelle des variants (SnpEff - Bonus)
-# Rôle : télécharger la base génomique SnpEff correspondante puis prédire
-# l'impact biologique de chaque variant (synonyme, faux-sens, intergénique, etc.)
-# dans variants.ann.vcf, accompagné d'un rapport statistique HTML (snpeff.html).
+# 8. Annotation fonctionnelle optionnelle des variants (SnpEff - Bonus)
+# Rôle : si une base génomique SnpEff est fournie en $6, télécharger la base
+# correspondante puis prédire l'impact biologique de chaque variant dans
+# variants.ann.vcf, accompagné d'un rapport statistique HTML (snpeff.html).
 # ------------------------------------------------------------------------------
 echo "=============================================="
-echo "8. Annotation fonctionnelle des variants (SnpEff)"
-snpEff download "$SNPEFF_DB"
-snpEff -stats "${RESULTS_DIR}/snpeff.html" "$SNPEFF_DB" "${RESULTS_DIR}/variants.vcf" > "${RESULTS_DIR}/variants.ann.vcf"
+if [[ -n "$SNPEFF_DB" ]]; then
+    echo "8. Annotation fonctionnelle des variants (SnpEff : ${SNPEFF_DB})"
+    snpEff download "$SNPEFF_DB"
+    (
+        cd "${RESULTS_DIR}"
+        snpEff -stats "${RESULTS_DIR}/snpeff.html" "$SNPEFF_DB" "${RESULTS_DIR}/variants.vcf" > "${RESULTS_DIR}/variants.ann.vcf"
+    )
+else
+    echo "8. Annotation SnpEff ignorée (aucune base de données fournie en 6e argument)."
+fi
 
 echo "=============================================="
 echo "Pipeline terminé avec succès : $(date)"
