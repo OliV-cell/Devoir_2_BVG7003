@@ -86,6 +86,8 @@ QC_RAW_DIR="${RESULTS_DIR}/fastqc_raw"
 QC_TRIM_DIR="${RESULTS_DIR}/fastqc_trimmed"
 LOG_FILE="${RESULTS_DIR}/pipeline.log"
 
+# Nettoie les fichiers intermédiaires et anciens rapports QC pour éviter tout mélange entre deux jeux de données
+rm -rf "${OUTPUT_DIR}" "${QC_RAW_DIR}" "${QC_TRIM_DIR}"
 mkdir -p "${DEMUX_DIR}" "${TRIMMED_DIR}" "${SAM_DIR}" "${BAM_DIR}" "${QC_RAW_DIR}" "${QC_TRIM_DIR}"
 
 # Enregistre automatiquement toute la sortie (stdout + stderr) dans results/pipeline.log
