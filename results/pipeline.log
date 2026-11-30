@@ -1,0 +1,3755 @@
+==============================================
+Démarrage du pipeline : Mon Nov 30 10:28:05 EST 2026
+Nombre de CPU détectés : 18
+Nombre de CPU utilisés pour l'analyse : 9
+Fichier FASTQ       : /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/FC20150701_1.fq.gz
+Génome de référence : /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa
+Codes-barres        : /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/FC20150701_1.txt
+Adaptateur          : AGATCGGAA
+Base SnpEff         : Glycine_max
+Journal (log)       : /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/results/pipeline.log
+==============================================
+1. Contrôle de qualité sur les lectures brutes (FastQC)
+Started analysis of FC20150701_1.fq.gz
+Approx 5% complete for FC20150701_1.fq.gz
+Approx 10% complete for FC20150701_1.fq.gz
+Approx 15% complete for FC20150701_1.fq.gz
+Approx 20% complete for FC20150701_1.fq.gz
+Approx 25% complete for FC20150701_1.fq.gz
+Approx 30% complete for FC20150701_1.fq.gz
+Approx 35% complete for FC20150701_1.fq.gz
+Approx 40% complete for FC20150701_1.fq.gz
+Approx 45% complete for FC20150701_1.fq.gz
+Approx 50% complete for FC20150701_1.fq.gz
+Approx 55% complete for FC20150701_1.fq.gz
+Approx 60% complete for FC20150701_1.fq.gz
+Approx 65% complete for FC20150701_1.fq.gz
+Approx 70% complete for FC20150701_1.fq.gz
+Approx 75% complete for FC20150701_1.fq.gz
+Approx 80% complete for FC20150701_1.fq.gz
+Approx 85% complete for FC20150701_1.fq.gz
+Approx 90% complete for FC20150701_1.fq.gz
+Approx 95% complete for FC20150701_1.fq.gz
+Analysis complete for FC20150701_1.fq.gz
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+[WARNING] You can't use more than 4 threads per file - setting this many is a waste
+[WARNING] Above 4 threads you should use a multiple of 4 (so 4, 8, 12 etc) for maximum benefit
+==============================================
+2. Démultiplexage des codes-barres (Sabre)
+
+Total FastQ records: 250000
+
+FastQ records for barcode TTCCTACCAGTCGAT: 2305
+FastQ records for barcode CCGCAATCATCGAT: 1432
+FastQ records for barcode TCCTGGCACATCGAT: 3170
+FastQ records for barcode CTGAGTTCCGACGAT: 2281
+FastQ records for barcode CCTTAGAGTTCGAT: 1285
+FastQ records for barcode TTCCTGCTTCACGAT: 2302
+FastQ records for barcode TCACTCGGATCGAT: 1791
+FastQ records for barcode TCTAGCTCTTCGAT: 2270
+FastQ records for barcode TCCTTGATGTTCGAT: 2023
+FastQ records for barcode TCCTAGAACACGAT: 2082
+FastQ records for barcode TCTGGCAACGGCGAT: 4154
+FastQ records for barcode TCCACCTCCTCGAT: 2425
+FastQ records for barcode CCGGAGAATCGCGAT: 1400
+FastQ records for barcode CTGGCAATCCTCGAT: 2024
+FastQ records for barcode CCGCATGGAACGAT: 1047
+FastQ records for barcode TTGAGCCTATTCGAT: 1839
+FastQ records for barcode CGGACAATGGCGAT: 2733
+FastQ records for barcode TCCTAACATAACGAT: 2296
+FastQ records for barcode TTCTAAGAGACGAT: 2113
+FastQ records for barcode TAAGGCAACCACGAT: 2267
+FastQ records for barcode TCAGTCCGAACGAT: 2463
+FastQ records for barcode TGGAGCTTCCTCGAT: 2534
+FastQ records for barcode TTGGAGGCCAGCGAT: 3211
+FastQ records for barcode CTTGACACCGCGAT: 2709
+FastQ records for barcode TCGCATCGTTCGAT: 2869
+FastQ records for barcode TTCTCATTGAACGAT: 2337
+FastQ records for barcode TCTTACACACGAT: 2111
+FastQ records for barcode CGAGGTTATCGAT: 1364
+FastQ records for barcode TCGACCACTCGAT: 2797
+FastQ records for barcode ATCCGGAATCGAT: 2829
+FastQ records for barcode AACCATCCGCGAT: 3708
+FastQ records for barcode TTACAACCTCGAT: 2858
+FastQ records for barcode CCTGAGATACGAT: 1765
+FastQ records for barcode AACCTCATTCGAT: 1429
+FastQ records for barcode TGCCACGAACGAT: 3164
+FastQ records for barcode TTCGAGACGCGAT: 2475
+FastQ records for barcode TCGCAATTACGAT: 2299
+FastQ records for barcode CAGATCCATCGAT: 1882
+FastQ records for barcode TTAGTCGGACGAT: 1547
+FastQ records for barcode AGGCAATTGCGAT: 1545
+FastQ records for barcode TCTATTCGTCGAT: 1720
+FastQ records for barcode TCTGGATGACGAT: 2077
+FastQ records for barcode TCTAGAGGTCGAT: 2657
+FastQ records for barcode TTGGAGTGTCGAT: 1775
+FastQ records for barcode TCTAACGGACGAT: 3147
+FastQ records for barcode TAGGTGGTTCGAT: 2140
+FastQ records for barcode TCCTCGAATCGAT: 1942
+FastQ records for barcode CTGACCGAACGAT: 1735
+
+FastQ records with no barcode match: 141672
+
+Number of mismatches allowed: 0
+
+==============================================
+3. Coupure des adaptateurs et filtrage (Cutadapt)
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC09.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC09.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   1,735
+Reads with adapters:                     1,067 (61.5%)
+
+== Read fate breakdown ==
+Reads that were too short:                 104 (6.0%)
+Reads written (passing filters):         1,631 (94.0%)
+
+Total basepairs processed:       195,463 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        177,610 bp (90.9%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 1067 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 0.4%
+  C: 0.7%
+  G: 97.6%
+  T: 1.0%
+  none/other: 0.4%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	18	27.1	0	18
+4	6	6.8	0	6
+5	2	1.7	0	2
+6	1	0.4	0	1
+7	2	0.1	0	2
+9	45	0.0	0	45
+10	205	0.0	0	205
+11	23	0.0	0	23
+12	3	0.0	0	3
+13	2	0.0	0	2
+14	2	0.0	0	2
+15	16	0.0	0	16
+16	706	0.0	0	706
+17	32	0.0	0	32
+18	2	0.0	0	2
+19	2	0.0	0	2
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC10.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC10.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   1,942
+Reads with adapters:                     1,180 (60.8%)
+
+== Read fate breakdown ==
+Reads that were too short:                 111 (5.7%)
+Reads written (passing filters):         1,831 (94.3%)
+
+Total basepairs processed:       220,191 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        200,346 bp (91.0%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 1180 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 0.8%
+  C: 0.6%
+  G: 98.0%
+  T: 0.4%
+  none/other: 0.2%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	28	30.3	0	28
+4	8	7.6	0	8
+5	5	1.9	0	5
+6	1	0.5	0	1
+7	2	0.1	0	2
+8	1	0.0	0	1
+9	46	0.0	0	46
+10	228	0.0	0	228
+11	29	0.0	0	29
+12	4	0.0	0	4
+13	2	0.0	0	2
+14	1	0.0	0	1
+15	16	0.0	0	16
+16	768	0.0	0	768
+17	34	0.0	0	34
+18	3	0.0	0	3
+42	2	0.0	0	2
+49	1	0.0	0	1
+98	1	0.0	0	1
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC11.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC11.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   2,140
+Reads with adapters:                     1,310 (61.2%)
+
+== Read fate breakdown ==
+Reads that were too short:                 102 (4.8%)
+Reads written (passing filters):         2,038 (95.2%)
+
+Total basepairs processed:       244,382 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        223,052 bp (91.3%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 1310 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 0.9%
+  C: 0.6%
+  G: 97.6%
+  T: 0.6%
+  none/other: 0.3%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	33	33.4	0	33
+4	7	8.4	0	7
+5	3	2.1	0	3
+6	1	0.5	0	1
+7	1	0.1	0	1
+8	3	0.0	0	3
+9	59	0.0	0	59
+10	240	0.0	0	240
+11	41	0.0	0	41
+12	4	0.0	0	4
+13	1	0.0	0	1
+14	1	0.0	0	1
+15	11	0.0	0	11
+16	874	0.0	0	874
+17	27	0.0	0	27
+18	3	0.0	0	3
+19	1	0.0	0	1
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC12.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC12.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   3,147
+Reads with adapters:                     1,841 (58.5%)
+
+== Read fate breakdown ==
+Reads that were too short:                 178 (5.7%)
+Reads written (passing filters):         2,969 (94.3%)
+
+Total basepairs processed:       356,645 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        326,043 bp (91.4%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 1841 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 1.0%
+  C: 0.3%
+  G: 98.3%
+  T: 0.2%
+  none/other: 0.2%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	41	49.2	0	41
+4	12	12.3	0	12
+5	6	3.1	0	6
+6	1	0.8	0	1
+7	2	0.2	0	2
+8	3	0.0	0	3
+9	74	0.0	0	74
+10	336	0.0	0	336
+11	42	0.0	0	42
+12	7	0.0	0	7
+13	2	0.0	0	2
+14	3	0.0	0	3
+15	27	0.0	0	27
+16	1233	0.0	0	1233
+17	43	0.0	0	43
+18	5	0.0	0	5
+20	1	0.0	0	1
+22	1	0.0	0	1
+49	1	0.0	0	1
+51	1	0.0	0	1
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC13.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC13.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   1,775
+Reads with adapters:                     1,050 (59.2%)
+
+== Read fate breakdown ==
+Reads that were too short:                  98 (5.5%)
+Reads written (passing filters):         1,677 (94.5%)
+
+Total basepairs processed:       201,486 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        183,852 bp (91.2%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 1050 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 0.7%
+  C: 0.4%
+  G: 98.1%
+  T: 0.7%
+  none/other: 0.2%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	28	27.7	0	28
+4	6	6.9	0	6
+5	1	1.7	0	1
+6	2	0.4	0	2
+8	4	0.0	0	4
+9	55	0.0	0	55
+10	181	0.0	0	181
+11	20	0.0	0	20
+12	5	0.0	0	5
+13	2	0.0	0	2
+14	2	0.0	0	2
+15	16	0.0	0	16
+16	684	0.0	0	684
+17	42	0.0	0	42
+18	1	0.0	0	1
+30	1	0.0	0	1
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC14.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC14.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   2,657
+Reads with adapters:                     1,623 (61.1%)
+
+== Read fate breakdown ==
+Reads that were too short:                 150 (5.6%)
+Reads written (passing filters):         2,507 (94.4%)
+
+Total basepairs processed:       301,290 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        273,891 bp (90.9%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 1623 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 0.7%
+  C: 0.3%
+  G: 98.2%
+  T: 0.5%
+  none/other: 0.3%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	29	41.5	0	29
+4	6	10.4	0	6
+5	9	2.6	0	9
+6	2	0.6	0	2
+8	1	0.0	0	1
+9	58	0.0	0	58
+10	289	0.0	0	289
+11	30	0.0	0	30
+12	9	0.0	0	9
+14	2	0.0	0	2
+15	27	0.0	0	27
+16	1106	0.0	0	1106
+17	45	0.0	0	45
+18	5	0.0	0	5
+35	1	0.0	0	1
+41	1	0.0	0	1
+58	1	0.0	0	1
+61	1	0.0	0	1
+110	1	0.0	0	1
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC15.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC15.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   2,077
+Reads with adapters:                     1,276 (61.4%)
+
+== Read fate breakdown ==
+Reads that were too short:                 114 (5.5%)
+Reads written (passing filters):         1,963 (94.5%)
+
+Total basepairs processed:       235,586 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        214,332 bp (91.0%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 1276 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 0.8%
+  C: 0.6%
+  G: 98.0%
+  T: 0.5%
+  none/other: 0.1%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	31	32.5	0	31
+4	10	8.1	0	10
+5	2	2.0	0	2
+6	2	0.5	0	2
+8	2	0.0	0	2
+9	45	0.0	0	45
+10	239	0.0	0	239
+11	23	0.0	0	23
+12	4	0.0	0	4
+13	1	0.0	0	1
+14	2	0.0	0	2
+15	22	0.0	0	22
+16	863	0.0	0	863
+17	25	0.0	0	25
+18	4	0.0	0	4
+90	1	0.0	0	1
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC16.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC16.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   1,720
+Reads with adapters:                     1,070 (62.2%)
+
+== Read fate breakdown ==
+Reads that were too short:                  98 (5.7%)
+Reads written (passing filters):         1,622 (94.3%)
+
+Total basepairs processed:       194,129 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        176,283 bp (90.8%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 1070 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 0.6%
+  C: 0.6%
+  G: 98.3%
+  T: 0.4%
+  none/other: 0.2%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	23	26.9	0	23
+4	1	6.7	0	1
+5	4	1.7	0	4
+6	2	0.4	0	2
+7	1	0.1	0	1
+8	1	0.0	0	1
+9	40	0.0	0	40
+10	173	0.0	0	173
+11	22	0.0	0	22
+12	5	0.0	0	5
+13	3	0.0	0	3
+14	1	0.0	0	1
+15	16	0.0	0	16
+16	752	0.0	0	752
+17	22	0.0	0	22
+18	4	0.0	0	4
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC17.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC17.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   1,545
+Reads with adapters:                       938 (60.7%)
+
+== Read fate breakdown ==
+Reads that were too short:                  72 (4.7%)
+Reads written (passing filters):         1,473 (95.3%)
+
+Total basepairs processed:       177,825 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        162,181 bp (91.2%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 938 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 0.4%
+  C: 0.2%
+  G: 99.1%
+  T: 0.2%
+  none/other: 0.0%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	21	24.1	0	21
+4	4	6.0	0	4
+5	4	1.5	0	4
+6	1	0.4	0	1
+8	1	0.0	0	1
+9	44	0.0	0	44
+10	153	0.0	0	153
+11	15	0.0	0	15
+12	6	0.0	0	6
+13	2	0.0	0	2
+14	1	0.0	0	1
+15	16	0.0	0	16
+16	636	0.0	0	636
+17	29	0.0	0	29
+18	3	0.0	0	3
+60	1	0.0	0	1
+91	1	0.0	0	1
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC18.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC18.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   1,547
+Reads with adapters:                       933 (60.3%)
+
+== Read fate breakdown ==
+Reads that were too short:                  86 (5.6%)
+Reads written (passing filters):         1,461 (94.4%)
+
+Total basepairs processed:       175,980 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        160,647 bp (91.3%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 933 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 1.0%
+  C: 0.3%
+  G: 98.2%
+  T: 0.3%
+  none/other: 0.2%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	18	24.2	0	18
+4	5	6.0	0	5
+5	2	1.5	0	2
+6	1	0.4	0	1
+8	2	0.0	0	2
+9	39	0.0	0	39
+10	180	0.0	0	180
+11	23	0.0	0	23
+12	4	0.0	0	4
+13	1	0.0	0	1
+15	14	0.0	0	14
+16	605	0.0	0	605
+17	34	0.0	0	34
+18	4	0.0	0	4
+19	1	0.0	0	1
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC19.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC19.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   1,882
+Reads with adapters:                     1,155 (61.4%)
+
+== Read fate breakdown ==
+Reads that were too short:                  93 (4.9%)
+Reads written (passing filters):         1,789 (95.1%)
+
+Total basepairs processed:       215,459 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        196,482 bp (91.2%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 1155 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 1.0%
+  C: 0.3%
+  G: 98.2%
+  T: 0.3%
+  none/other: 0.3%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	23	29.4	0	23
+4	7	7.4	0	7
+5	3	1.8	0	3
+6	1	0.5	0	1
+8	1	0.0	0	1
+9	53	0.0	0	53
+10	192	0.0	0	192
+11	22	0.0	0	22
+12	5	0.0	0	5
+13	1	0.0	0	1
+14	6	0.0	0	6
+15	14	0.0	0	14
+16	790	0.0	0	790
+17	29	0.0	0	29
+18	5	0.0	0	5
+20	1	0.0	0	1
+33	1	0.0	0	1
+36	1	0.0	0	1
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC20.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC20.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   2,299
+Reads with adapters:                     1,410 (61.3%)
+
+== Read fate breakdown ==
+Reads that were too short:                 133 (5.8%)
+Reads written (passing filters):         2,166 (94.2%)
+
+Total basepairs processed:       261,169 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        237,760 bp (91.0%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 1410 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 0.9%
+  C: 0.4%
+  G: 97.9%
+  T: 0.7%
+  none/other: 0.1%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	35	35.9	0	35
+4	6	9.0	0	6
+5	3	2.2	0	3
+6	1	0.6	0	1
+7	2	0.1	0	2
+9	61	0.0	0	61
+10	242	0.0	0	242
+11	25	0.0	0	25
+12	7	0.0	0	7
+13	3	0.0	0	3
+14	3	0.0	0	3
+15	22	0.0	0	22
+16	947	0.0	0	947
+17	47	0.0	0	47
+18	4	0.0	0	4
+21	1	0.0	0	1
+22	1	0.0	0	1
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC21.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC21.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   2,475
+Reads with adapters:                     1,527 (61.7%)
+
+== Read fate breakdown ==
+Reads that were too short:                 129 (5.2%)
+Reads written (passing filters):         2,346 (94.8%)
+
+Total basepairs processed:       284,875 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        259,711 bp (91.2%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 1527 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 0.5%
+  C: 0.6%
+  G: 98.3%
+  T: 0.5%
+  none/other: 0.1%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	30	38.7	0	30
+4	1	9.7	0	1
+5	9	2.4	0	9
+6	1	0.6	0	1
+7	3	0.2	0	3
+8	1	0.0	0	1
+9	68	0.0	0	68
+10	296	0.0	0	296
+11	19	0.0	0	19
+12	6	0.0	0	6
+13	1	0.0	0	1
+14	3	0.0	0	3
+15	22	0.0	0	22
+16	1022	0.0	0	1022
+17	36	0.0	0	36
+18	5	0.0	0	5
+19	1	0.0	0	1
+21	1	0.0	0	1
+41	1	0.0	0	1
+49	1	0.0	0	1
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC22.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC22.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   3,164
+Reads with adapters:                     1,847 (58.4%)
+
+== Read fate breakdown ==
+Reads that were too short:                 175 (5.5%)
+Reads written (passing filters):         2,989 (94.5%)
+
+Total basepairs processed:       361,451 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        330,456 bp (91.4%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 1847 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 0.8%
+  C: 0.4%
+  G: 98.3%
+  T: 0.5%
+  none/other: 0.1%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	39	49.4	0	39
+4	13	12.4	0	13
+5	6	3.1	0	6
+6	1	0.8	0	1
+8	3	0.0	0	3
+9	68	0.0	0	68
+10	347	0.0	0	347
+11	39	0.0	0	39
+12	6	0.0	0	6
+13	1	0.0	0	1
+14	1	0.0	0	1
+15	13	0.0	0	13
+16	1242	0.0	0	1242
+17	53	0.0	0	53
+18	12	0.0	0	12
+19	2	0.0	0	2
+21	1	0.0	0	1
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC23.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC23.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   1,429
+Reads with adapters:                       861 (60.3%)
+
+== Read fate breakdown ==
+Reads that were too short:                  89 (6.2%)
+Reads written (passing filters):         1,340 (93.8%)
+
+Total basepairs processed:       159,990 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        145,273 bp (90.8%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 861 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 0.3%
+  C: 0.3%
+  G: 99.0%
+  T: 0.2%
+  none/other: 0.1%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	18	22.3	0	18
+4	4	5.6	0	4
+5	7	1.4	0	7
+6	1	0.3	0	1
+7	1	0.1	0	1
+8	1	0.0	0	1
+9	44	0.0	0	44
+10	141	0.0	0	141
+11	13	0.0	0	13
+12	3	0.0	0	3
+13	2	0.0	0	2
+14	2	0.0	0	2
+15	8	0.0	0	8
+16	588	0.0	0	588
+17	24	0.0	0	24
+18	3	0.0	0	3
+23	1	0.0	0	1
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC24.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC24.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   1,765
+Reads with adapters:                     1,055 (59.8%)
+
+== Read fate breakdown ==
+Reads that were too short:                 116 (6.6%)
+Reads written (passing filters):         1,649 (93.4%)
+
+Total basepairs processed:       198,180 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        179,883 bp (90.8%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 1055 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 0.7%
+  C: 0.7%
+  G: 98.4%
+  T: 0.2%
+  none/other: 0.1%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	25	27.6	0	25
+4	6	6.9	0	6
+5	8	1.7	0	8
+6	2	0.4	0	2
+7	1	0.1	0	1
+9	43	0.0	0	43
+10	161	0.0	0	161
+11	19	0.0	0	19
+12	4	0.0	0	4
+13	1	0.0	0	1
+14	1	0.0	0	1
+15	16	0.0	0	16
+16	727	0.0	0	727
+17	35	0.0	0	35
+18	5	0.0	0	5
+59	1	0.0	0	1
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC25.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC25.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   2,858
+Reads with adapters:                     1,719 (60.1%)
+
+== Read fate breakdown ==
+Reads that were too short:                 160 (5.6%)
+Reads written (passing filters):         2,698 (94.4%)
+
+Total basepairs processed:       325,989 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        297,121 bp (91.1%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 1719 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 0.8%
+  C: 0.2%
+  G: 98.5%
+  T: 0.3%
+  none/other: 0.1%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	31	44.7	0	31
+4	6	11.2	0	6
+5	3	2.8	0	3
+6	1	0.7	0	1
+8	4	0.0	0	4
+9	78	0.0	0	78
+10	318	0.0	0	318
+11	33	0.0	0	33
+12	6	0.0	0	6
+13	1	0.0	0	1
+14	3	0.0	0	3
+15	22	0.0	0	22
+16	1156	0.0	0	1156
+17	51	0.0	0	51
+18	3	0.0	0	3
+19	2	0.0	0	2
+108	1	0.0	0	1
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC26.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC26.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   3,708
+Reads with adapters:                     2,177 (58.7%)
+
+== Read fate breakdown ==
+Reads that were too short:                 176 (4.7%)
+Reads written (passing filters):         3,532 (95.3%)
+
+Total basepairs processed:       425,658 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        390,517 bp (91.7%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 2177 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 1.1%
+  C: 0.5%
+  G: 98.0%
+  T: 0.3%
+  none/other: 0.1%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	58	57.9	0	58
+4	17	14.5	0	17
+5	16	3.6	0	16
+6	2	0.9	0	2
+7	2	0.2	0	2
+8	4	0.1	0	4
+9	102	0.0	0	102
+10	412	0.0	0	412
+11	46	0.0	0	46
+12	9	0.0	0	9
+13	4	0.0	0	4
+14	5	0.0	0	5
+15	15	0.0	0	15
+16	1409	0.0	0	1409
+17	69	0.0	0	69
+18	4	0.0	0	4
+20	1	0.0	0	1
+22	1	0.0	0	1
+38	1	0.0	0	1
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC27.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC27.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   2,829
+Reads with adapters:                     1,724 (60.9%)
+
+== Read fate breakdown ==
+Reads that were too short:                 138 (4.9%)
+Reads written (passing filters):         2,691 (95.1%)
+
+Total basepairs processed:       323,044 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        294,734 bp (91.2%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 1724 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 0.5%
+  C: 0.3%
+  G: 98.6%
+  T: 0.3%
+  none/other: 0.3%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	26	44.2	0	26
+4	10	11.1	0	10
+5	11	2.8	0	11
+7	1	0.2	0	1
+8	2	0.0	0	2
+9	66	0.0	0	66
+10	317	0.0	0	317
+11	35	0.0	0	35
+12	9	0.0	0	9
+13	5	0.0	0	5
+14	3	0.0	0	3
+15	22	0.0	0	22
+16	1161	0.0	0	1161
+17	52	0.0	0	52
+18	2	0.0	0	2
+20	1	0.0	0	1
+35	1	0.0	0	1
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC28.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC28.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   2,797
+Reads with adapters:                     1,737 (62.1%)
+
+== Read fate breakdown ==
+Reads that were too short:                 147 (5.3%)
+Reads written (passing filters):         2,650 (94.7%)
+
+Total basepairs processed:       318,829 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        290,205 bp (91.0%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 1737 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 0.8%
+  C: 0.2%
+  G: 98.2%
+  T: 0.6%
+  none/other: 0.2%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	45	43.7	0	45
+4	10	10.9	0	10
+5	9	2.7	0	9
+6	2	0.7	0	2
+8	6	0.0	0	6
+9	67	0.0	0	67
+10	306	0.0	0	306
+11	36	0.0	0	36
+12	14	0.0	0	14
+13	1	0.0	0	1
+14	2	0.0	0	2
+15	23	0.0	0	23
+16	1165	0.0	0	1165
+17	38	0.0	0	38
+18	7	0.0	0	7
+21	1	0.0	0	1
+22	1	0.0	0	1
+36	1	0.0	0	1
+48	1	0.0	0	1
+60	1	0.0	0	1
+61	1	0.0	0	1
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC29.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC29.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   1,364
+Reads with adapters:                       828 (60.7%)
+
+== Read fate breakdown ==
+Reads that were too short:                  86 (6.3%)
+Reads written (passing filters):         1,278 (93.7%)
+
+Total basepairs processed:       155,210 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        140,934 bp (90.8%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 828 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 0.5%
+  C: 0.2%
+  G: 98.9%
+  T: 0.4%
+  none/other: 0.0%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	15	21.3	0	15
+4	4	5.3	0	4
+5	3	1.3	0	3
+6	2	0.3	0	2
+9	27	0.0	0	27
+10	155	0.0	0	155
+11	12	0.0	0	12
+12	6	0.0	0	6
+13	1	0.0	0	1
+14	1	0.0	0	1
+15	10	0.0	0	10
+16	570	0.0	0	570
+17	20	0.0	0	20
+18	1	0.0	0	1
+20	1	0.0	0	1
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC30.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC30.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   2,111
+Reads with adapters:                     1,263 (59.8%)
+
+== Read fate breakdown ==
+Reads that were too short:                 110 (5.2%)
+Reads written (passing filters):         2,001 (94.8%)
+
+Total basepairs processed:       241,833 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        220,745 bp (91.3%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 1263 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 0.7%
+  C: 0.5%
+  G: 97.9%
+  T: 0.8%
+  none/other: 0.2%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	25	33.0	0	25
+4	7	8.2	0	7
+5	4	2.1	0	4
+7	1	0.1	0	1
+8	3	0.0	0	3
+9	45	0.0	0	45
+10	250	0.0	0	250
+11	25	0.0	0	25
+12	4	0.0	0	4
+13	3	0.0	0	3
+14	3	0.0	0	3
+15	24	0.0	0	24
+16	825	0.0	0	825
+17	37	0.0	0	37
+18	4	0.0	0	4
+20	2	0.0	0	2
+84	1	0.0	0	1
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC31.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC31.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   2,337
+Reads with adapters:                     1,450 (62.0%)
+
+== Read fate breakdown ==
+Reads that were too short:                 106 (4.5%)
+Reads written (passing filters):         2,231 (95.5%)
+
+Total basepairs processed:       269,509 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        246,329 bp (91.4%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 1450 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 0.7%
+  C: 0.3%
+  G: 97.9%
+  T: 1.0%
+  none/other: 0.1%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	40	36.5	0	40
+4	5	9.1	0	5
+5	7	2.3	0	7
+6	1	0.6	0	1
+7	2	0.1	0	2
+8	5	0.0	0	5
+9	59	0.0	0	59
+10	300	0.0	0	300
+11	35	0.0	0	35
+12	8	0.0	0	8
+13	1	0.0	0	1
+14	2	0.0	0	2
+15	13	0.0	0	13
+16	933	0.0	0	933
+17	35	0.0	0	35
+18	3	0.0	0	3
+20	1	0.0	0	1
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC32.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC32.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   2,869
+Reads with adapters:                     1,792 (62.5%)
+
+== Read fate breakdown ==
+Reads that were too short:                 137 (4.8%)
+Reads written (passing filters):         2,732 (95.2%)
+
+Total basepairs processed:       330,489 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        301,901 bp (91.3%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 1792 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 0.6%
+  C: 0.4%
+  G: 98.7%
+  T: 0.2%
+  none/other: 0.1%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	37	44.8	0	37
+4	6	11.2	0	6
+5	6	2.8	0	6
+6	5	0.7	0	5
+7	1	0.2	0	1
+8	3	0.0	0	3
+9	96	0.0	0	96
+10	338	0.0	0	338
+11	50	0.0	0	50
+12	6	0.0	0	6
+13	4	0.0	0	4
+14	6	0.0	0	6
+15	25	0.0	0	25
+16	1156	0.0	0	1156
+17	42	0.0	0	42
+18	6	0.0	0	6
+19	1	0.0	0	1
+21	1	0.0	0	1
+34	1	0.0	0	1
+42	1	0.0	0	1
+58	1	0.0	0	1
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC41.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC41.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   2,709
+Reads with adapters:                     1,639 (60.5%)
+
+== Read fate breakdown ==
+Reads that were too short:                 173 (6.4%)
+Reads written (passing filters):         2,536 (93.6%)
+
+Total basepairs processed:       305,716 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        277,625 bp (90.8%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 1639 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 1.0%
+  C: 0.6%
+  G: 97.9%
+  T: 0.4%
+  none/other: 0.1%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	37	42.3	0	37
+4	15	10.6	0	15
+5	5	2.6	0	5
+6	1	0.7	0	1
+8	3	0.0	0	3
+9	78	0.0	0	78
+10	271	0.0	0	271
+11	27	0.0	0	27
+12	5	0.0	0	5
+13	2	0.0	0	2
+14	1	0.0	0	1
+15	18	0.0	0	18
+16	1113	0.0	0	1113
+17	56	0.0	0	56
+18	5	0.0	0	5
+19	1	0.0	0	1
+27	1	0.0	0	1
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC42.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC42.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   3,211
+Reads with adapters:                     1,985 (61.8%)
+
+== Read fate breakdown ==
+Reads that were too short:                 139 (4.3%)
+Reads written (passing filters):         3,072 (95.7%)
+
+Total basepairs processed:       373,142 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        341,283 bp (91.5%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 1985 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 1.1%
+  C: 0.4%
+  G: 98.1%
+  T: 0.4%
+  none/other: 0.1%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	50	50.2	0	50
+4	8	12.5	0	8
+5	9	3.1	0	9
+6	3	0.8	0	3
+8	5	0.0	0	5
+9	78	0.0	0	78
+10	385	0.0	0	385
+11	39	0.0	0	39
+12	6	0.0	0	6
+13	2	0.0	0	2
+14	3	0.0	0	3
+15	25	0.0	0	25
+16	1304	0.0	0	1304
+17	60	0.0	0	60
+18	4	0.0	0	4
+19	1	0.0	0	1
+20	1	0.0	0	1
+26	1	0.0	0	1
+27	1	0.0	0	1
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC43.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC43.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   2,534
+Reads with adapters:                     1,579 (62.3%)
+
+== Read fate breakdown ==
+Reads that were too short:                 104 (4.1%)
+Reads written (passing filters):         2,430 (95.9%)
+
+Total basepairs processed:       293,006 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        267,594 bp (91.3%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 1579 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 0.6%
+  C: 0.5%
+  G: 98.4%
+  T: 0.4%
+  none/other: 0.1%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	35	39.6	0	35
+4	8	9.9	0	8
+5	1	2.5	0	1
+6	2	0.6	0	2
+7	2	0.2	0	2
+8	5	0.0	0	5
+9	64	0.0	0	64
+10	287	0.0	0	287
+11	29	0.0	0	29
+12	7	0.0	0	7
+13	1	0.0	0	1
+15	16	0.0	0	16
+16	1079	0.0	0	1079
+17	40	0.0	0	40
+18	1	0.0	0	1
+19	1	0.0	0	1
+20	1	0.0	0	1
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC44.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC44.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   2,463
+Reads with adapters:                     1,502 (61.0%)
+
+== Read fate breakdown ==
+Reads that were too short:                 112 (4.5%)
+Reads written (passing filters):         2,351 (95.5%)
+
+Total basepairs processed:       283,073 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        258,889 bp (91.5%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 1502 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 0.7%
+  C: 0.7%
+  G: 98.0%
+  T: 0.5%
+  none/other: 0.1%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	45	38.5	0	45
+4	8	9.6	0	8
+5	2	2.4	0	2
+6	1	0.6	0	1
+8	4	0.0	0	4
+9	63	0.0	0	63
+10	288	0.0	0	288
+11	30	0.0	0	30
+12	4	0.0	0	4
+13	2	0.0	0	2
+14	2	0.0	0	2
+15	13	0.0	0	13
+16	994	0.0	0	994
+17	39	0.0	0	39
+18	5	0.0	0	5
+22	1	0.0	0	1
+43	1	0.0	0	1
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC45.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC45.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   2,267
+Reads with adapters:                     1,412 (62.3%)
+
+== Read fate breakdown ==
+Reads that were too short:                 137 (6.0%)
+Reads written (passing filters):         2,130 (94.0%)
+
+Total basepairs processed:       255,164 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        231,318 bp (90.7%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 1412 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 0.6%
+  C: 0.5%
+  G: 98.4%
+  T: 0.3%
+  none/other: 0.2%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	25	35.4	0	25
+4	3	8.9	0	3
+5	6	2.2	0	6
+7	1	0.1	0	1
+8	4	0.0	0	4
+9	62	0.0	0	62
+10	226	0.0	0	226
+11	35	0.0	0	35
+12	4	0.0	0	4
+13	1	0.0	0	1
+15	16	0.0	0	16
+16	982	0.0	0	982
+17	41	0.0	0	41
+18	4	0.0	0	4
+19	1	0.0	0	1
+34	1	0.0	0	1
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC46.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC46.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   2,113
+Reads with adapters:                     1,297 (61.4%)
+
+== Read fate breakdown ==
+Reads that were too short:                 115 (5.4%)
+Reads written (passing filters):         1,998 (94.6%)
+
+Total basepairs processed:       240,540 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        218,553 bp (90.9%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 1297 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 0.8%
+  C: 0.5%
+  G: 98.4%
+  T: 0.3%
+  none/other: 0.1%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	28	33.0	0	28
+4	4	8.3	0	4
+5	5	2.1	0	5
+6	1	0.5	0	1
+7	3	0.1	0	3
+8	1	0.0	0	1
+9	53	0.0	0	53
+10	227	0.0	0	227
+11	24	0.0	0	24
+12	5	0.0	0	5
+13	3	0.0	0	3
+15	14	0.0	0	14
+16	878	0.0	0	878
+17	42	0.0	0	42
+18	5	0.0	0	5
+19	1	0.0	0	1
+20	1	0.0	0	1
+36	1	0.0	0	1
+64	1	0.0	0	1
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC47.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC47.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   2,296
+Reads with adapters:                     1,387 (60.4%)
+
+== Read fate breakdown ==
+Reads that were too short:                 135 (5.9%)
+Reads written (passing filters):         2,161 (94.1%)
+
+Total basepairs processed:       259,416 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        235,310 bp (90.7%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 1387 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 1.2%
+  C: 0.4%
+  G: 98.1%
+  T: 0.2%
+  none/other: 0.1%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	26	35.9	0	26
+4	7	9.0	0	7
+5	6	2.2	0	6
+6	1	0.6	0	1
+8	1	0.0	0	1
+9	42	0.0	0	42
+10	233	0.0	0	233
+11	22	0.0	0	22
+12	6	0.0	0	6
+13	2	0.0	0	2
+14	3	0.0	0	3
+15	19	0.0	0	19
+16	965	0.0	0	965
+17	40	0.0	0	40
+18	6	0.0	0	6
+19	3	0.0	0	3
+20	1	0.0	0	1
+27	1	0.0	0	1
+34	1	0.0	0	1
+35	1	0.0	0	1
+43	1	0.0	0	1
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC48.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC48.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   2,733
+Reads with adapters:                     1,614 (59.1%)
+
+== Read fate breakdown ==
+Reads that were too short:                 132 (4.8%)
+Reads written (passing filters):         2,601 (95.2%)
+
+Total basepairs processed:       314,551 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        288,407 bp (91.7%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 1614 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 1.1%
+  C: 0.3%
+  G: 97.6%
+  T: 0.8%
+  none/other: 0.1%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	40	42.7	0	40
+4	11	10.7	0	11
+5	4	2.7	0	4
+6	1	0.7	0	1
+7	2	0.2	0	2
+8	3	0.0	0	3
+9	57	0.0	0	57
+10	338	0.0	0	338
+11	31	0.0	0	31
+12	7	0.0	0	7
+13	5	0.0	0	5
+14	3	0.0	0	3
+15	18	0.0	0	18
+16	1042	0.0	0	1042
+17	45	0.0	0	45
+18	3	0.0	0	3
+19	1	0.0	0	1
+27	1	0.0	0	1
+51	1	0.0	0	1
+60	1	0.0	0	1
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC49.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC49.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   1,839
+Reads with adapters:                     1,152 (62.6%)
+
+== Read fate breakdown ==
+Reads that were too short:                  91 (4.9%)
+Reads written (passing filters):         1,748 (95.1%)
+
+Total basepairs processed:       211,161 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        192,735 bp (91.3%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 1152 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 0.5%
+  C: 0.6%
+  G: 98.1%
+  T: 0.3%
+  none/other: 0.5%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	25	28.7	0	25
+4	5	7.2	0	5
+6	2	0.4	0	2
+7	1	0.1	0	1
+8	2	0.0	0	2
+9	49	0.0	0	49
+10	225	0.0	0	225
+11	23	0.0	0	23
+12	6	0.0	0	6
+13	1	0.0	0	1
+15	12	0.0	0	12
+16	775	0.0	0	775
+17	23	0.0	0	23
+18	2	0.0	0	2
+34	1	0.0	0	1
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC50.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC50.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   1,047
+Reads with adapters:                       666 (63.6%)
+
+== Read fate breakdown ==
+Reads that were too short:                  54 (5.2%)
+Reads written (passing filters):           993 (94.8%)
+
+Total basepairs processed:       119,324 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        108,501 bp (90.9%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 666 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 0.8%
+  C: 0.6%
+  G: 98.2%
+  T: 0.2%
+  none/other: 0.3%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	16	16.4	0	16
+4	1	4.1	0	1
+5	4	1.0	0	4
+7	1	0.1	0	1
+8	1	0.0	0	1
+9	34	0.0	0	34
+10	126	0.0	0	126
+11	11	0.0	0	11
+12	1	0.0	0	1
+14	1	0.0	0	1
+15	3	0.0	0	3
+16	442	0.0	0	442
+17	22	0.0	0	22
+18	3	0.0	0	3
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC51.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC51.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   2,024
+Reads with adapters:                     1,266 (62.5%)
+
+== Read fate breakdown ==
+Reads that were too short:                  90 (4.4%)
+Reads written (passing filters):         1,934 (95.6%)
+
+Total basepairs processed:       232,286 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        211,933 bp (91.2%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 1266 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 0.8%
+  C: 0.8%
+  G: 98.1%
+  T: 0.2%
+  none/other: 0.1%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	29	31.6	0	29
+4	7	7.9	0	7
+5	6	2.0	0	6
+6	1	0.5	0	1
+7	2	0.1	0	2
+8	3	0.0	0	3
+9	60	0.0	0	60
+10	225	0.0	0	225
+11	34	0.0	0	34
+12	8	0.0	0	8
+13	4	0.0	0	4
+14	2	0.0	0	2
+15	10	0.0	0	10
+16	837	0.0	0	837
+17	30	0.0	0	30
+18	6	0.0	0	6
+33	1	0.0	0	1
+43	1	0.0	0	1
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC52.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC52.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   1,400
+Reads with adapters:                       893 (63.8%)
+
+== Read fate breakdown ==
+Reads that were too short:                  61 (4.4%)
+Reads written (passing filters):         1,339 (95.6%)
+
+Total basepairs processed:       161,262 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        146,881 bp (91.1%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 893 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 0.9%
+  C: 0.3%
+  G: 98.4%
+  T: 0.2%
+  none/other: 0.1%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	18	21.9	0	18
+4	4	5.5	0	4
+5	8	1.4	0	8
+6	2	0.3	0	2
+8	1	0.0	0	1
+9	44	0.0	0	44
+10	154	0.0	0	154
+11	22	0.0	0	22
+12	4	0.0	0	4
+13	4	0.0	0	4
+15	9	0.0	0	9
+16	594	0.0	0	594
+17	28	0.0	0	28
+24	1	0.0	0	1
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC53.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC53.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   2,425
+Reads with adapters:                     1,540 (63.5%)
+
+== Read fate breakdown ==
+Reads that were too short:                 132 (5.4%)
+Reads written (passing filters):         2,293 (94.6%)
+
+Total basepairs processed:       279,611 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        254,596 bp (91.1%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 1540 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 0.9%
+  C: 0.5%
+  G: 97.9%
+  T: 0.4%
+  none/other: 0.3%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	39	37.9	0	39
+4	8	9.5	0	8
+5	6	2.4	0	6
+6	1	0.6	0	1
+7	1	0.1	0	1
+8	2	0.0	0	2
+9	72	0.0	0	72
+10	314	0.0	0	314
+11	25	0.0	0	25
+12	5	0.0	0	5
+13	2	0.0	0	2
+15	23	0.0	0	23
+16	990	0.0	0	990
+17	41	0.0	0	41
+18	8	0.0	0	8
+19	1	0.0	0	1
+35	1	0.0	0	1
+41	1	0.0	0	1
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC54.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC54.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   4,154
+Reads with adapters:                     2,482 (59.7%)
+
+== Read fate breakdown ==
+Reads that were too short:                 246 (5.9%)
+Reads written (passing filters):         3,908 (94.1%)
+
+Total basepairs processed:       470,169 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        427,908 bp (91.0%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 2482 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 0.6%
+  C: 0.5%
+  G: 98.4%
+  T: 0.3%
+  none/other: 0.2%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	45	64.9	0	45
+4	7	16.2	0	7
+5	3	4.1	0	3
+6	3	1.0	0	3
+7	2	0.3	0	2
+8	1	0.1	0	1
+9	101	0.0	0	101
+10	488	0.0	0	488
+11	49	0.0	0	49
+12	13	0.0	0	13
+13	7	0.0	0	7
+14	2	0.0	0	2
+15	41	0.0	0	41
+16	1642	0.0	0	1642
+17	66	0.0	0	66
+18	9	0.0	0	9
+19	1	0.0	0	1
+24	1	0.0	0	1
+29	1	0.0	0	1
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC55.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC55.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   2,082
+Reads with adapters:                     1,242 (59.7%)
+
+== Read fate breakdown ==
+Reads that were too short:                 129 (6.2%)
+Reads written (passing filters):         1,953 (93.8%)
+
+Total basepairs processed:       235,632 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        214,691 bp (91.1%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 1242 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 0.6%
+  C: 0.8%
+  G: 97.8%
+  T: 0.3%
+  none/other: 0.4%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	27	32.5	0	27
+4	8	8.1	0	8
+5	4	2.0	0	4
+6	5	0.5	0	5
+7	1	0.1	0	1
+9	54	0.0	0	54
+10	230	0.0	0	230
+11	25	0.0	0	25
+12	8	0.0	0	8
+13	1	0.0	0	1
+14	3	0.0	0	3
+15	16	0.0	0	16
+16	827	0.0	0	827
+17	30	0.0	0	30
+18	3	0.0	0	3
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC56.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC56.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   2,023
+Reads with adapters:                     1,265 (62.5%)
+
+== Read fate breakdown ==
+Reads that were too short:                 114 (5.6%)
+Reads written (passing filters):         1,909 (94.4%)
+
+Total basepairs processed:       228,232 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        207,224 bp (90.8%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 1265 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 1.0%
+  C: 0.3%
+  G: 98.4%
+  T: 0.2%
+  none/other: 0.0%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	25	31.6	0	25
+4	3	7.9	0	3
+5	5	2.0	0	5
+6	1	0.5	0	1
+7	2	0.1	0	2
+8	3	0.0	0	3
+9	50	0.0	0	50
+10	236	0.0	0	236
+11	31	0.0	0	31
+12	10	0.0	0	10
+13	1	0.0	0	1
+14	3	0.0	0	3
+15	22	0.0	0	22
+16	838	0.0	0	838
+17	29	0.0	0	29
+18	6	0.0	0	6
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC57.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC57.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   2,270
+Reads with adapters:                     1,368 (60.3%)
+
+== Read fate breakdown ==
+Reads that were too short:                 121 (5.3%)
+Reads written (passing filters):         2,149 (94.7%)
+
+Total basepairs processed:       261,377 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        238,634 bp (91.3%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 1368 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 1.0%
+  C: 0.7%
+  G: 97.7%
+  T: 0.3%
+  none/other: 0.3%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	29	35.5	0	29
+4	7	8.9	0	7
+5	5	2.2	0	5
+6	1	0.6	0	1
+8	1	0.0	0	1
+9	54	0.0	0	54
+10	255	0.0	0	255
+11	27	0.0	0	27
+12	8	0.0	0	8
+13	3	0.0	0	3
+14	5	0.0	0	5
+15	17	0.0	0	17
+16	907	0.0	0	907
+17	41	0.0	0	41
+18	6	0.0	0	6
+19	1	0.0	0	1
+42	1	0.0	0	1
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC58.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC58.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   1,791
+Reads with adapters:                       993 (55.4%)
+
+== Read fate breakdown ==
+Reads that were too short:                 124 (6.9%)
+Reads written (passing filters):         1,667 (93.1%)
+
+Total basepairs processed:       196,239 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        178,279 bp (90.8%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 993 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 1.2%
+  C: 0.3%
+  G: 98.2%
+  T: 0.3%
+  none/other: 0.0%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	22	28.0	0	22
+4	5	7.0	0	5
+5	5	1.7	0	5
+7	4	0.1	0	4
+8	4	0.0	0	4
+9	27	0.0	0	27
+10	162	0.0	0	162
+11	34	0.0	0	34
+12	8	0.0	0	8
+13	2	0.0	0	2
+14	1	0.0	0	1
+15	16	0.0	0	16
+16	652	0.0	0	652
+17	45	0.0	0	45
+18	2	0.0	0	2
+27	1	0.0	0	1
+28	1	0.0	0	1
+37	1	0.0	0	1
+55	1	0.0	0	1
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC59.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC59.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   2,302
+Reads with adapters:                     1,410 (61.3%)
+
+== Read fate breakdown ==
+Reads that were too short:                 135 (5.9%)
+Reads written (passing filters):         2,167 (94.1%)
+
+Total basepairs processed:       259,901 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        236,090 bp (90.8%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 1410 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 0.8%
+  C: 0.9%
+  G: 97.6%
+  T: 0.5%
+  none/other: 0.2%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	41	36.0	0	41
+4	8	9.0	0	8
+5	4	2.2	0	4
+6	1	0.6	0	1
+7	1	0.1	0	1
+8	1	0.0	0	1
+9	46	0.0	0	46
+10	251	0.0	0	251
+11	26	0.0	0	26
+12	3	0.0	0	3
+13	2	0.0	0	2
+14	3	0.0	0	3
+15	19	0.0	0	19
+16	972	0.0	0	972
+17	24	0.0	0	24
+18	4	0.0	0	4
+24	1	0.0	0	1
+41	1	0.0	0	1
+44	1	0.0	0	1
+87	1	0.0	0	1
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC60.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC60.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   1,285
+Reads with adapters:                       791 (61.6%)
+
+== Read fate breakdown ==
+Reads that were too short:                  65 (5.1%)
+Reads written (passing filters):         1,220 (94.9%)
+
+Total basepairs processed:       146,711 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        134,026 bp (91.4%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 791 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 1.4%
+  C: 0.3%
+  G: 97.6%
+  T: 0.3%
+  none/other: 0.5%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	16	20.1	0	16
+4	10	5.0	0	10
+5	2	1.3	0	2
+6	1	0.3	0	1
+7	2	0.1	0	2
+8	1	0.0	0	1
+9	38	0.0	0	38
+10	145	0.0	0	145
+11	13	0.0	0	13
+12	2	0.0	0	2
+14	4	0.0	0	4
+15	11	0.0	0	11
+16	527	0.0	0	527
+17	17	0.0	0	17
+18	2	0.0	0	2
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC61.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC61.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   2,281
+Reads with adapters:                     1,474 (64.6%)
+
+== Read fate breakdown ==
+Reads that were too short:                  89 (3.9%)
+Reads written (passing filters):         2,192 (96.1%)
+
+Total basepairs processed:       263,495 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        240,061 bp (91.1%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 1474 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 1.2%
+  C: 0.3%
+  G: 98.1%
+  T: 0.3%
+  none/other: 0.1%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	25	35.6	0	25
+4	4	8.9	0	4
+5	4	2.2	0	4
+6	2	0.6	0	2
+7	1	0.1	0	1
+8	5	0.0	0	5
+9	65	0.0	0	65
+10	255	0.0	0	255
+11	28	0.0	0	28
+12	9	0.0	0	9
+14	3	0.0	0	3
+15	21	0.0	0	21
+16	990	0.0	0	990
+17	54	0.0	0	54
+18	7	0.0	0	7
+20	1	0.0	0	1
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC62.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC62.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   3,170
+Reads with adapters:                     1,986 (62.6%)
+
+== Read fate breakdown ==
+Reads that were too short:                 176 (5.6%)
+Reads written (passing filters):         2,994 (94.4%)
+
+Total basepairs processed:       360,474 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        327,686 bp (90.9%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 1986 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 0.6%
+  C: 0.5%
+  G: 98.1%
+  T: 0.6%
+  none/other: 0.3%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	47	49.5	0	47
+4	7	12.4	0	7
+5	5	3.1	0	5
+6	2	0.8	0	2
+8	5	0.0	0	5
+9	89	0.0	0	89
+10	363	0.0	0	363
+11	38	0.0	0	38
+12	8	0.0	0	8
+13	2	0.0	0	2
+14	2	0.0	0	2
+15	21	0.0	0	21
+16	1336	0.0	0	1336
+17	49	0.0	0	49
+18	1	0.0	0	1
+19	3	0.0	0	3
+20	3	0.0	0	3
+22	1	0.0	0	1
+33	1	0.0	0	1
+34	1	0.0	0	1
+64	2	0.0	0	2
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC63.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC63.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   1,432
+Reads with adapters:                       899 (62.8%)
+
+== Read fate breakdown ==
+Reads that were too short:                  82 (5.7%)
+Reads written (passing filters):         1,350 (94.3%)
+
+Total basepairs processed:       163,706 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        148,885 bp (90.9%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 899 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 0.6%
+  C: 0.2%
+  G: 98.0%
+  T: 0.8%
+  none/other: 0.4%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	15	22.4	0	15
+4	4	5.6	0	4
+5	2	1.4	0	2
+7	1	0.1	0	1
+8	3	0.0	0	3
+9	44	0.0	0	44
+10	182	0.0	0	182
+11	11	0.0	0	11
+12	4	0.0	0	4
+13	1	0.0	0	1
+14	2	0.0	0	2
+15	15	0.0	0	15
+16	590	0.0	0	590
+17	21	0.0	0	21
+18	3	0.0	0	3
+19	1	0.0	0	1
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC64.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC64.fq
+Processing single-end reads on 9 cores ...
+
+=== Summary ===
+
+Total reads processed:                   2,305
+Reads with adapters:                     1,413 (61.3%)
+
+== Read fate breakdown ==
+Reads that were too short:                 120 (5.2%)
+Reads written (passing filters):         2,185 (94.8%)
+
+Total basepairs processed:       260,631 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        237,485 bp (91.1%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAA; Type: regular 3'; Length: 9; Trimmed: 1413 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0
+
+Bases preceding removed adapters:
+  A: 0.9%
+  C: 0.1%
+  G: 98.7%
+  T: 0.3%
+  none/other: 0.0%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	29	36.0	0	29
+4	8	9.0	0	8
+5	4	2.3	0	4
+6	1	0.6	0	1
+7	2	0.1	0	2
+8	1	0.0	0	1
+9	54	0.0	0	54
+10	235	0.0	0	235
+11	41	0.0	0	41
+12	7	0.0	0	7
+13	1	0.0	0	1
+14	3	0.0	0	3
+15	24	0.0	0	24
+16	949	0.0	0	949
+17	47	0.0	0	47
+18	6	0.0	0	6
+22	1	0.0	0	1
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.
+==============================================
+4. Contrôle de qualité sur les lectures nettoyées (FastQC)
+Started analysis of FC20150701_1_BC09.fastq
+Approx 60% complete for FC20150701_1_BC09.fastq
+Analysis complete for FC20150701_1_BC09.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC10.fastq
+Approx 55% complete for FC20150701_1_BC10.fastq
+Analysis complete for FC20150701_1_BC10.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC11.fastq
+Approx 50% complete for FC20150701_1_BC11.fastq
+Analysis complete for FC20150701_1_BC11.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC12.fastq
+Approx 35% complete for FC20150701_1_BC12.fastq
+Approx 65% complete for FC20150701_1_BC12.fastq
+Analysis complete for FC20150701_1_BC12.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC13.fastq
+Approx 60% complete for FC20150701_1_BC13.fastq
+Analysis complete for FC20150701_1_BC13.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC14.fastq
+Approx 40% complete for FC20150701_1_BC14.fastq
+Approx 80% complete for FC20150701_1_BC14.fastq
+Analysis complete for FC20150701_1_BC14.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC15.fastq
+Approx 50% complete for FC20150701_1_BC15.fastq
+Analysis complete for FC20150701_1_BC15.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC16.fastq
+Approx 65% complete for FC20150701_1_BC16.fastq
+Analysis complete for FC20150701_1_BC16.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC17.fastq
+Approx 70% complete for FC20150701_1_BC17.fastq
+Analysis complete for FC20150701_1_BC17.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC18.fastq
+Approx 70% complete for FC20150701_1_BC18.fastq
+Analysis complete for FC20150701_1_BC18.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC19.fastq
+Approx 55% complete for FC20150701_1_BC19.fastq
+Analysis complete for FC20150701_1_BC19.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC20.fastq
+Approx 45% complete for FC20150701_1_BC20.fastq
+Approx 95% complete for FC20150701_1_BC20.fastq
+Analysis complete for FC20150701_1_BC20.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC21.fastq
+Approx 40% complete for FC20150701_1_BC21.fastq
+Approx 85% complete for FC20150701_1_BC21.fastq
+Analysis complete for FC20150701_1_BC21.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC22.fastq
+Approx 30% complete for FC20150701_1_BC22.fastq
+Approx 65% complete for FC20150701_1_BC22.fastq
+Analysis complete for FC20150701_1_BC22.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC23.fastq
+Approx 75% complete for FC20150701_1_BC23.fastq
+Analysis complete for FC20150701_1_BC23.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC24.fastq
+Approx 60% complete for FC20150701_1_BC24.fastq
+Analysis complete for FC20150701_1_BC24.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC25.fastq
+Approx 35% complete for FC20150701_1_BC25.fastq
+Approx 75% complete for FC20150701_1_BC25.fastq
+Analysis complete for FC20150701_1_BC25.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC26.fastq
+Approx 25% complete for FC20150701_1_BC26.fastq
+Approx 55% complete for FC20150701_1_BC26.fastq
+Approx 85% complete for FC20150701_1_BC26.fastq
+Analysis complete for FC20150701_1_BC26.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC27.fastq
+Approx 35% complete for FC20150701_1_BC27.fastq
+Approx 75% complete for FC20150701_1_BC27.fastq
+Analysis complete for FC20150701_1_BC27.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC28.fastq
+Approx 35% complete for FC20150701_1_BC28.fastq
+Approx 75% complete for FC20150701_1_BC28.fastq
+Analysis complete for FC20150701_1_BC28.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC29.fastq
+Approx 80% complete for FC20150701_1_BC29.fastq
+Analysis complete for FC20150701_1_BC29.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC30.fastq
+Approx 50% complete for FC20150701_1_BC30.fastq
+Analysis complete for FC20150701_1_BC30.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC31.fastq
+Approx 45% complete for FC20150701_1_BC31.fastq
+Approx 90% complete for FC20150701_1_BC31.fastq
+Analysis complete for FC20150701_1_BC31.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC32.fastq
+Approx 35% complete for FC20150701_1_BC32.fastq
+Approx 70% complete for FC20150701_1_BC32.fastq
+Analysis complete for FC20150701_1_BC32.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC41.fastq
+Approx 40% complete for FC20150701_1_BC41.fastq
+Approx 80% complete for FC20150701_1_BC41.fastq
+Analysis complete for FC20150701_1_BC41.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC42.fastq
+Approx 30% complete for FC20150701_1_BC42.fastq
+Approx 65% complete for FC20150701_1_BC42.fastq
+Approx 100% complete for FC20150701_1_BC42.fastq
+Analysis complete for FC20150701_1_BC42.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC43.fastq
+Approx 40% complete for FC20150701_1_BC43.fastq
+Approx 80% complete for FC20150701_1_BC43.fastq
+Analysis complete for FC20150701_1_BC43.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC44.fastq
+Approx 40% complete for FC20150701_1_BC44.fastq
+Approx 85% complete for FC20150701_1_BC44.fastq
+Analysis complete for FC20150701_1_BC44.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC45.fastq
+Approx 45% complete for FC20150701_1_BC45.fastq
+Approx 95% complete for FC20150701_1_BC45.fastq
+Analysis complete for FC20150701_1_BC45.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC46.fastq
+Approx 50% complete for FC20150701_1_BC46.fastq
+Analysis complete for FC20150701_1_BC46.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC47.fastq
+Approx 45% complete for FC20150701_1_BC47.fastq
+Approx 95% complete for FC20150701_1_BC47.fastq
+Analysis complete for FC20150701_1_BC47.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC48.fastq
+Approx 35% complete for FC20150701_1_BC48.fastq
+Approx 75% complete for FC20150701_1_BC48.fastq
+Analysis complete for FC20150701_1_BC48.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC49.fastq
+Approx 55% complete for FC20150701_1_BC49.fastq
+Analysis complete for FC20150701_1_BC49.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC50.fastq
+Analysis complete for FC20150701_1_BC50.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC51.fastq
+Approx 50% complete for FC20150701_1_BC51.fastq
+Analysis complete for FC20150701_1_BC51.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC52.fastq
+Approx 75% complete for FC20150701_1_BC52.fastq
+Analysis complete for FC20150701_1_BC52.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC53.fastq
+Approx 45% complete for FC20150701_1_BC53.fastq
+Approx 90% complete for FC20150701_1_BC53.fastq
+Analysis complete for FC20150701_1_BC53.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC54.fastq
+Approx 25% complete for FC20150701_1_BC54.fastq
+Approx 50% complete for FC20150701_1_BC54.fastq
+Approx 75% complete for FC20150701_1_BC54.fastq
+Analysis complete for FC20150701_1_BC54.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC55.fastq
+Approx 50% complete for FC20150701_1_BC55.fastq
+Analysis complete for FC20150701_1_BC55.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC56.fastq
+Approx 50% complete for FC20150701_1_BC56.fastq
+Analysis complete for FC20150701_1_BC56.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC57.fastq
+Approx 45% complete for FC20150701_1_BC57.fastq
+Approx 95% complete for FC20150701_1_BC57.fastq
+Analysis complete for FC20150701_1_BC57.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC58.fastq
+Approx 60% complete for FC20150701_1_BC58.fastq
+Analysis complete for FC20150701_1_BC58.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC59.fastq
+Approx 45% complete for FC20150701_1_BC59.fastq
+Approx 95% complete for FC20150701_1_BC59.fastq
+Analysis complete for FC20150701_1_BC59.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC60.fastq
+Approx 85% complete for FC20150701_1_BC60.fastq
+Analysis complete for FC20150701_1_BC60.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC61.fastq
+Approx 45% complete for FC20150701_1_BC61.fastq
+Approx 90% complete for FC20150701_1_BC61.fastq
+Analysis complete for FC20150701_1_BC61.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC62.fastq
+Approx 35% complete for FC20150701_1_BC62.fastq
+Approx 65% complete for FC20150701_1_BC62.fastq
+Analysis complete for FC20150701_1_BC62.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC63.fastq
+Approx 75% complete for FC20150701_1_BC63.fastq
+Analysis complete for FC20150701_1_BC63.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Started analysis of FC20150701_1_BC64.fastq
+Approx 45% complete for FC20150701_1_BC64.fastq
+Approx 95% complete for FC20150701_1_BC64.fastq
+Analysis complete for FC20150701_1_BC64.fastq
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+[WARNING] Above 4 threads you should use a multiple of 4 (so 4, 8, 12 etc) for maximum benefit
+==============================================
+5. Indexation du génome de référence et alignement (BWA)
+[bwa_index] Pack FASTA... 3.32 sec
+[bwa_index] Construct BWT for the packed sequence...
+[BWTIncCreate] textLength=1956982540, availableWord=149700196
+[BWTIncConstructFromPacked] 10 iterations done. 99999996 characters processed.
+[BWTIncConstructFromPacked] 20 iterations done. 199999996 characters processed.
+[BWTIncConstructFromPacked] 30 iterations done. 299999996 characters processed.
+[BWTIncConstructFromPacked] 40 iterations done. 399999996 characters processed.
+[BWTIncConstructFromPacked] 50 iterations done. 499999996 characters processed.
+[BWTIncConstructFromPacked] 60 iterations done. 599999996 characters processed.
+[BWTIncConstructFromPacked] 70 iterations done. 699999996 characters processed.
+[BWTIncConstructFromPacked] 80 iterations done. 799999996 characters processed.
+[BWTIncConstructFromPacked] 90 iterations done. 899999996 characters processed.
+[BWTIncConstructFromPacked] 100 iterations done. 999999996 characters processed.
+[BWTIncConstructFromPacked] 110 iterations done. 1099999996 characters processed.
+[BWTIncConstructFromPacked] 120 iterations done. 1199999996 characters processed.
+[BWTIncConstructFromPacked] 130 iterations done. 1299772620 characters processed.
+[BWTIncConstructFromPacked] 140 iterations done. 1391933676 characters processed.
+[BWTIncConstructFromPacked] 150 iterations done. 1473842652 characters processed.
+[BWTIncConstructFromPacked] 160 iterations done. 1546639564 characters processed.
+[BWTIncConstructFromPacked] 170 iterations done. 1611337628 characters processed.
+[BWTIncConstructFromPacked] 180 iterations done. 1668837452 characters processed.
+[BWTIncConstructFromPacked] 190 iterations done. 1719939388 characters processed.
+[BWTIncConstructFromPacked] 200 iterations done. 1765354908 characters processed.
+[BWTIncConstructFromPacked] 210 iterations done. 1805716300 characters processed.
+[BWTIncConstructFromPacked] 220 iterations done. 1841585564 characters processed.
+[BWTIncConstructFromPacked] 230 iterations done. 1873462220 characters processed.
+[BWTIncConstructFromPacked] 240 iterations done. 1901790284 characters processed.
+[BWTIncConstructFromPacked] 250 iterations done. 1926964268 characters processed.
+[BWTIncConstructFromPacked] 260 iterations done. 1949334972 characters processed.
+[bwt_gen] Finished constructing BWT in 264 iterations.
+[bwa_index] 353.96 seconds elapse.
+[bwa_index] Update BWT... 2.56 sec
+[bwa_index] Pack forward-only FASTA... 1.75 sec
+[bwa_index] Construct SA from BWT and Occ... 230.34 sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa index /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa
+[main] Real time: 592.618 sec; CPU: 591.942 sec
+Mapping des lectures...
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 1631 sequences (177610 bp)...
+[M::mem_process_seqs] Processed 1631 reads in 0.329 CPU sec, 0.038 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC09.fastq
+[main] Real time: 0.174 sec; CPU: 0.464 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 1831 sequences (200346 bp)...
+[M::mem_process_seqs] Processed 1831 reads in 0.286 CPU sec, 0.034 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC10.fastq
+[main] Real time: 0.168 sec; CPU: 0.421 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 2038 sequences (223052 bp)...
+[M::mem_process_seqs] Processed 2038 reads in 0.326 CPU sec, 0.038 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC11.fastq
+[main] Real time: 0.172 sec; CPU: 0.461 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 2969 sequences (326043 bp)...
+[M::mem_process_seqs] Processed 2969 reads in 0.495 CPU sec, 0.057 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC12.fastq
+[main] Real time: 0.194 sec; CPU: 0.634 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 1677 sequences (183852 bp)...
+[M::mem_process_seqs] Processed 1677 reads in 0.304 CPU sec, 0.035 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC13.fastq
+[main] Real time: 0.169 sec; CPU: 0.439 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 2507 sequences (273891 bp)...
+[M::mem_process_seqs] Processed 2507 reads in 0.344 CPU sec, 0.039 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC14.fastq
+[main] Real time: 0.176 sec; CPU: 0.481 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 1963 sequences (214332 bp)...
+[M::mem_process_seqs] Processed 1963 reads in 0.292 CPU sec, 0.035 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC15.fastq
+[main] Real time: 0.169 sec; CPU: 0.428 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 1622 sequences (176283 bp)...
+[M::mem_process_seqs] Processed 1622 reads in 0.247 CPU sec, 0.029 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC16.fastq
+[main] Real time: 0.161 sec; CPU: 0.380 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 1473 sequences (162181 bp)...
+[M::mem_process_seqs] Processed 1473 reads in 0.240 CPU sec, 0.029 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC17.fastq
+[main] Real time: 0.163 sec; CPU: 0.375 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 1461 sequences (160647 bp)...
+[M::mem_process_seqs] Processed 1461 reads in 0.241 CPU sec, 0.028 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC18.fastq
+[main] Real time: 0.161 sec; CPU: 0.376 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 1789 sequences (196482 bp)...
+[M::mem_process_seqs] Processed 1789 reads in 0.295 CPU sec, 0.034 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC19.fastq
+[main] Real time: 0.166 sec; CPU: 0.428 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 2166 sequences (237760 bp)...
+[M::mem_process_seqs] Processed 2166 reads in 0.315 CPU sec, 0.036 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC20.fastq
+[main] Real time: 0.172 sec; CPU: 0.453 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 2346 sequences (259711 bp)...
+[M::mem_process_seqs] Processed 2346 reads in 0.376 CPU sec, 0.045 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC21.fastq
+[main] Real time: 0.177 sec; CPU: 0.509 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 2989 sequences (330456 bp)...
+[M::mem_process_seqs] Processed 2989 reads in 0.538 CPU sec, 0.062 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC22.fastq
+[main] Real time: 0.194 sec; CPU: 0.670 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 1340 sequences (145273 bp)...
+[M::mem_process_seqs] Processed 1340 reads in 0.263 CPU sec, 0.032 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC23.fastq
+[main] Real time: 0.164 sec; CPU: 0.397 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 1649 sequences (179883 bp)...
+[M::mem_process_seqs] Processed 1649 reads in 0.265 CPU sec, 0.030 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC24.fastq
+[main] Real time: 0.163 sec; CPU: 0.399 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 2698 sequences (297121 bp)...
+[M::mem_process_seqs] Processed 2698 reads in 0.459 CPU sec, 0.052 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC25.fastq
+[main] Real time: 0.186 sec; CPU: 0.594 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 3532 sequences (390517 bp)...
+[M::mem_process_seqs] Processed 3532 reads in 0.574 CPU sec, 0.065 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC26.fastq
+[main] Real time: 0.200 sec; CPU: 0.710 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 2691 sequences (294734 bp)...
+[M::mem_process_seqs] Processed 2691 reads in 0.414 CPU sec, 0.048 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC27.fastq
+[main] Real time: 0.182 sec; CPU: 0.549 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 2650 sequences (290205 bp)...
+[M::mem_process_seqs] Processed 2650 reads in 0.400 CPU sec, 0.045 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC28.fastq
+[main] Real time: 0.179 sec; CPU: 0.535 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 1278 sequences (140934 bp)...
+[M::mem_process_seqs] Processed 1278 reads in 0.234 CPU sec, 0.030 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC29.fastq
+[main] Real time: 0.165 sec; CPU: 0.368 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 2001 sequences (220745 bp)...
+[M::mem_process_seqs] Processed 2001 reads in 0.310 CPU sec, 0.037 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC30.fastq
+[main] Real time: 0.171 sec; CPU: 0.445 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 2231 sequences (246329 bp)...
+[M::mem_process_seqs] Processed 2231 reads in 0.316 CPU sec, 0.038 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC31.fastq
+[main] Real time: 0.171 sec; CPU: 0.450 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 2732 sequences (301901 bp)...
+[M::mem_process_seqs] Processed 2732 reads in 0.418 CPU sec, 0.049 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC32.fastq
+[main] Real time: 0.184 sec; CPU: 0.554 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 2536 sequences (277625 bp)...
+[M::mem_process_seqs] Processed 2536 reads in 0.462 CPU sec, 0.053 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC41.fastq
+[main] Real time: 0.188 sec; CPU: 0.598 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 3072 sequences (341283 bp)...
+[M::mem_process_seqs] Processed 3072 reads in 0.511 CPU sec, 0.059 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC42.fastq
+[main] Real time: 0.193 sec; CPU: 0.646 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 2430 sequences (267594 bp)...
+[M::mem_process_seqs] Processed 2430 reads in 0.413 CPU sec, 0.048 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC43.fastq
+[main] Real time: 0.183 sec; CPU: 0.548 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 2351 sequences (258889 bp)...
+[M::mem_process_seqs] Processed 2351 reads in 0.417 CPU sec, 0.048 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC44.fastq
+[main] Real time: 0.183 sec; CPU: 0.553 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 2130 sequences (231318 bp)...
+[M::mem_process_seqs] Processed 2130 reads in 0.354 CPU sec, 0.040 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC45.fastq
+[main] Real time: 0.174 sec; CPU: 0.489 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 1998 sequences (218553 bp)...
+[M::mem_process_seqs] Processed 1998 reads in 0.305 CPU sec, 0.036 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC46.fastq
+[main] Real time: 0.167 sec; CPU: 0.438 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 2161 sequences (235310 bp)...
+[M::mem_process_seqs] Processed 2161 reads in 0.350 CPU sec, 0.040 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC47.fastq
+[main] Real time: 0.174 sec; CPU: 0.486 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 2601 sequences (288407 bp)...
+[M::mem_process_seqs] Processed 2601 reads in 0.427 CPU sec, 0.050 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC48.fastq
+[main] Real time: 0.182 sec; CPU: 0.560 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 1748 sequences (192735 bp)...
+[M::mem_process_seqs] Processed 1748 reads in 0.293 CPU sec, 0.034 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC49.fastq
+[main] Real time: 0.169 sec; CPU: 0.429 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 993 sequences (108501 bp)...
+[M::mem_process_seqs] Processed 993 reads in 0.160 CPU sec, 0.019 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC50.fastq
+[main] Real time: 0.152 sec; CPU: 0.294 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 1934 sequences (211933 bp)...
+[M::mem_process_seqs] Processed 1934 reads in 0.322 CPU sec, 0.039 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC51.fastq
+[main] Real time: 0.173 sec; CPU: 0.458 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 1339 sequences (146881 bp)...
+[M::mem_process_seqs] Processed 1339 reads in 0.208 CPU sec, 0.025 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC52.fastq
+[main] Real time: 0.158 sec; CPU: 0.343 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 2293 sequences (254596 bp)...
+[M::mem_process_seqs] Processed 2293 reads in 0.379 CPU sec, 0.043 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC53.fastq
+[main] Real time: 0.177 sec; CPU: 0.514 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 3908 sequences (427908 bp)...
+[M::mem_process_seqs] Processed 3908 reads in 0.657 CPU sec, 0.075 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC54.fastq
+[main] Real time: 0.212 sec; CPU: 0.795 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 1953 sequences (214691 bp)...
+[M::mem_process_seqs] Processed 1953 reads in 0.371 CPU sec, 0.045 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC55.fastq
+[main] Real time: 0.180 sec; CPU: 0.507 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 1909 sequences (207224 bp)...
+[M::mem_process_seqs] Processed 1909 reads in 0.321 CPU sec, 0.038 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC56.fastq
+[main] Real time: 0.172 sec; CPU: 0.457 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 2149 sequences (238634 bp)...
+[M::mem_process_seqs] Processed 2149 reads in 0.389 CPU sec, 0.045 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC57.fastq
+[main] Real time: 0.180 sec; CPU: 0.525 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 1667 sequences (178279 bp)...
+[M::mem_process_seqs] Processed 1667 reads in 0.306 CPU sec, 0.036 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC58.fastq
+[main] Real time: 0.171 sec; CPU: 0.441 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 2167 sequences (236090 bp)...
+[M::mem_process_seqs] Processed 2167 reads in 0.341 CPU sec, 0.039 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC59.fastq
+[main] Real time: 0.174 sec; CPU: 0.477 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 1220 sequences (134026 bp)...
+[M::mem_process_seqs] Processed 1220 reads in 0.203 CPU sec, 0.024 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC60.fastq
+[main] Real time: 0.159 sec; CPU: 0.339 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 2192 sequences (240061 bp)...
+[M::mem_process_seqs] Processed 2192 reads in 0.329 CPU sec, 0.038 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC61.fastq
+[main] Real time: 0.171 sec; CPU: 0.463 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 2994 sequences (327686 bp)...
+[M::mem_process_seqs] Processed 2994 reads in 0.434 CPU sec, 0.051 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC62.fastq
+[main] Real time: 0.187 sec; CPU: 0.571 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 1350 sequences (148885 bp)...
+[M::mem_process_seqs] Processed 1350 reads in 0.205 CPU sec, 0.024 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC63.fastq
+[main] Real time: 0.158 sec; CPU: 0.340 sec
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 2185 sequences (237485 bp)...
+[M::mem_process_seqs] Processed 2185 reads in 0.322 CPU sec, 0.039 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC64.fastq
+[main] Real time: 0.171 sec; CPU: 0.456 sec
+==============================================
+6. Conversion SAM vers BAM, tri et indexation (SAMtools)
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+==============================================
+7. Appel de variants (BCFtools)
+[mpileup] 48 samples in 48 input files
+[mpileup] maximum number of reads per input file set to -d 250
+Note: none of --samples-file, --ploidy or --ploidy-file given, assuming all sites are diploid
+==============================================
+8. Annotation fonctionnelle des variants (SnpEff)
+==============================================
+Pipeline terminé avec succès : Mon Nov 30 10:39:20 EST 2026
+  Fichiers intermédiaires : /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output
+  Résultats importants    : /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/results
+  Fichier journal (log)   : /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/results/pipeline.log

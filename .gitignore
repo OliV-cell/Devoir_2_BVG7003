@@ -17,4 +17,6 @@
 .DS_Store
 sabre
 output/
-results/
+results/fastqc_raw/
+results/fastqc_trimmed/
+!results/snpeff.html

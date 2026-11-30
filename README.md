@@ -13,6 +13,8 @@ Ce dépôt contient un pipeline Bash automatisé (`Script/Pipeline.sh`) permetta
 7. **Appel de variants (`BCFtools`)** — génère les vraisemblances (`mpileup`) et appelle les SNP/indels (`call -mv`) dans `variants.vcf`.
 8. **Annotation (`SnpEff`)** — télécharge la base génomique (`Glycine_max` par défaut, modifiable via `$6`) et annote `variants.vcf`.
 
+> **Note sur les duplicats PCR :** le retrait des doublons est volontairement omis car les données sont de type **GBS** (*Genotyping-by-Sequencing*), où les lectures issues d'un même site de restriction partagent naturellement les mêmes coordonnées de départ.
+
 ---
 
 ## 2. Structure du dépôt final
@@ -41,6 +43,7 @@ Devoir_2_BVG7003/
 └── results/
     ├── fastqc_raw/
     ├── fastqc_trimmed/
+    ├── pipeline.log
     ├── variants.vcf
     ├── variants.ann.vcf
     └── snpeff.html
@@ -61,6 +64,7 @@ Devoir_2_BVG7003/
 | `results/` | `fastqc_raw/*`, `fastqc_trimmed/*` | FastQC | Rapports de qualité (`.html`, `.zip`) avant et après nettoyage |
 | `results/` | `variants.vcf` | BCFtools | Variants appelés (SNP et indels) |
 | `results/` | `variants.ann.vcf`, `snpeff.html` | SnpEff | Variants annotés et rapport HTML |
+| `results/` | `pipeline.log` | Pipeline | Journal complet de l'exécution (`stdout` + `stderr`) |
 | `output/` | `demux/*.fq`, `unknown.fq` | Sabre | Lectures démultiplexées et non reconnues |
 | `output/` | `trimmed/*.fastq` | Cutadapt | Lectures nettoyées |
 | `output/` | `sam/*.sam` | BWA | Alignements bruts |
@@ -137,10 +141,22 @@ Lancez le script depuis la racine du dépôt (chemins relatifs supportés ; CPU 
 
 ---
 
-## 6. Dépannage rapide
+### Compréhension des résultats
+- **`results/fastqc_raw/` et `fastqc_trimmed/` :** ouvrir les fichiers `*_fastqc.html` dans un navigateur pour comparer la qualité des bases et confirmer le retrait des adaptateurs après `Cutadapt`.
+- **`results/variants.vcf` :** fichier tabulé standard contenant chaque variant détecté (`CHROM`, `POS`, `REF`, `ALT`, `QUAL`, `INFO`, et les génotypes par échantillon). Pour compter les variants : `grep -v '^#' results/variants.vcf | wc -l`.
+- **`results/variants.ann.vcf` et `results/snpeff.html` :** enrichit chaque variant avec le champ `ANN=` (gène touché, type d'effet et niveau d'impact : `HIGH`, `MODERATE`, `LOW`, `MODIFIER`) et résume les statistiques globales dans le rapport HTML.
+
+---
+
+## 6. Fichier journal (logs) et dépannage
+
+### Fichier journal automatique
+Le script utilise `set -euo pipefail` (arrêt immédiat en cas d'erreur) et enregistre automatiquement l'intégralité de son exécution dans **`results/pipeline.log`** (via `tee`), incluant les paramètres utilisés, l'horodatage et tous les messages d'erreur ou d'avertissement des outils.
+
+### Dépannage rapide
 - **Environnement Conda introuvable :** vérifiez que `devoir_2` existe (`conda env list`).
 - **Sabre introuvable :** compilez `sabre` dans `Tools/sabre` (étape 3) et passez `Tools/sabre/sabre` en `$4`.
 - **SnpEff introuvable :** selon la version Conda, la commande peut être `snpeff` en minuscules (`which snpEff snpeff`).
 - **VCF vide :** vérifiez l'alignement avec `samtools flagstat output/bam/<echantillon>.sort.bam`.
 
-Pour le détail complet de chaque étape, les avertissements attendus et le dépannage, consultez le **Wiki** du dépôt.
+Pour le détail complet de chaque étape, les avertissements attendus et le dépannage, consultez le [Wiki du dépôt](https://github.com/OliV-cell/Devoir_2_BVG7003/wiki).
