@@ -1,225 +1,165 @@
-#!/bin/bash
-# ==============================================================================
-# Pipeline automatisé d'appel et d'annotation de variants (NGS / GBS)
-# Ce script enchaîne automatiquement le contrôle de qualité, le démultiplexage,
-# le nettoyage, l'alignement, le post-traitement BAM, l'appel de variants (VCF)
-# et l'annotation fonctionnelle optionnelle (SnpEff) dans un seul flux reproductible.
-# ==============================================================================
+# Pipeline automatisé d'appel de variants
 
-# Mode strict : arrête le script immédiatement en cas d'erreur (-e), de variable
-# non définie (-u) ou d'échec dans un pipe (-o pipefail).
-# nullglob évite qu'un motif sans correspondance (*.fq / *.fastq) soit traité littéralement.
-set -euo pipefail
-shopt -s nullglob
+## 1. Objectif et fonctionnement
+Ce dépôt contient un pipeline Bash automatisé (`Script/Pipeline.sh`) permettant de réaliser l'appel et l'annotation fonctionnelle de variants (fichier VCF) à partir de lectures brutes FASTQ (*single-end*). Il est conçu pour fonctionner sur n'importe quel jeu de données FASTQ accompagné de son génome de référence et de son fichier de codes-barres, sans paramètre d'espèce codé en dur.
 
-# Vérification des 4 arguments obligatoires
-if (( $# < 4 )); then
-    echo "Usage : $0 <lectures.fq.gz> <reference.fa> <barcodes.txt> <sabre> [adaptateur] [base_snpeff]" >&2
-    exit 1
-fi
+Étapes exécutées dans l'ordre :
+1. **QC brut (`FastQC`)** — évalue la qualité des lectures brutes.
+2. **Démultiplexage (`Sabre`)** — sépare les échantillons (`.fq` ou `.fastq`) à partir du fichier de codes-barres.
+3. **Nettoyage (`Cutadapt`)** — retire l'adaptateur en 3' (`AGATCGGAA` par défaut pour Illumina, modifiable via `$5`), rogne les bases de faible qualité (`-q 20`) et filtre les lectures `< 50 pb` (`-m 50`).
+4. **QC post-nettoyage (`FastQC`)** — vérifie la qualité après découpage.
+5. **Alignement (`BWA`)** — indexe le génome de référence (si nécessaire) puis aligne les lectures (`bwa mem`).
+6. **Post-traitement (`SAMtools`)** — convertit SAM → BAM, trie par coordonnées et indexe.
+7. **Appel de variants (`BCFtools`)** — génère les vraisemblances (`mpileup`) et appelle les SNP/indels (`call -mv`) dans `results/variants.vcf`.
+8. **Annotation fonctionnelle optionnelle (`SnpEff` — bonus)** — si une base génomique est fournie en `$6`, télécharge la base correspondante et annote `variants.vcf`.
 
-# ------------------------------------------------------------------------------
-# Détection automatique du nombre de cœurs CPU (multiplateforme)
-# Alloue la moitié des cœurs disponibles (minimum 1) pour accélérer l'analyse
-# sans saturer la machine.
-# ------------------------------------------------------------------------------
-get_cpu_count() {
-    if command -v nproc >/dev/null 2>&1; then
-        # Linux et Windows (Git Bash / MSYS2 / WSL)
-        nproc
-    elif command -v sysctl >/dev/null 2>&1; then
-        # macOS (et FreeBSD)
-        sysctl -n hw.ncpu
-    elif [[ -n "${NUMBER_OF_PROCESSORS:-}" ]]; then
-        # Fallback natif Windows si nproc est absent
-        echo "$NUMBER_OF_PROCESSORS"
-    else
-        # Valeur par défaut de sécurité
-        echo 1
-    fi
-}
+---
 
-NB_CPU=$(get_cpu_count)
-CPU=$(( NB_CPU / 2 ))
-if (( CPU < 1 )); then
-    CPU=1
-fi
+## 2. Structure du dépôt
+```text
+Devoir_2_BVG7003/
+├── .gitignore
+├── LICENSE
+├── README.md
+├── WIKI.md                   # Documentation technique détaillée (miroir de l'onglet Wiki)
+├── environment.yml
+├── Script/
+│   └── Pipeline.sh
+├── Tools/
+│   └── sabre/                # À compiler localement (voir section 4)
+├── input_data/
+│   └── GBS_data/
+│       ├── FC20150701_1.fq.gz
+│       ├── FC20150701_1.txt
+│       └── Gmax_275_v2.0.fa  # À télécharger localement (non suivi par Git, > 100 Mo)
+├── output/                   # Généré à l'exécution (fichiers intermédiaires ignorés par Git)
+│   ├── demux/
+│   ├── trimmed/
+│   ├── sam/
+│   ├── bam/
+│   ├── unknown.fq
+│   └── variants.bcf
+└── results/                  # Résultats finaux (exemples de sortie inclus sur GitHub)
+    ├── fastqc_raw/
+    ├── fastqc_trimmed/
+    ├── pipeline.log
+    ├── variants.vcf
+    ├── variants.ann.vcf
+    ├── snpeff.html
+    └── snpeff.genes.txt
+```
 
-# ------------------------------------------------------------------------------
-# Gestion des arguments d'entrée et résolution des chemins relatifs
-# Exemple :
-# ./Script/Pipeline.sh input_data/GBS_data/FC20150701_1.fq.gz \
-#   input_data/GBS_data/Gmax_275_v2.0.fa input_data/GBS_data/FC20150701_1.txt \
-#   sabre AGATCGGAA Glycine_max
-# ------------------------------------------------------------------------------
-abs_path() {
-    echo "$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
-}
+---
 
-# Convertit les chemins relatifs en chemins absolus pour qu'ils restent valides
-# même lorsque le script change de répertoire (ex. étape Sabre).
-FASTQ="$(abs_path "$1")"
-REF="$(abs_path "$2")"
-BARCODES="$(abs_path "$3")"
-if [[ -e "$4" ]]; then
-    SABRE="$(abs_path "$4")"
-else
-    SABRE="$4"
-fi
+## 3. Entrées et sorties
 
-# Adaptateur Illumina ($5) et base de données SnpEff optionnelle ($6, vide par défaut)
-ADAPTER="${5:-AGATCGGAA}"
-SNPEFF_DB="${6:-}"
+### Entrées requises
+- **Lectures brutes (`.fq.gz` / `.fastq.gz`)** : fichier FASTQ *single-end*.
+- **Génome de référence (`.fa` / `.fasta`)** : séquence FASTA de référence.
+- **Codes-barres (`.txt`)** : fichier délimité par tabulation ou espace au format `sabre se` (`<barcode> <fichier.fq>`).
 
-# ------------------------------------------------------------------------------
-# Préparation de l'arborescence à la racine du projet (en dehors de Script/)
-# - output/  : fichiers intermédiaires (demux, trimmed, sam, bam, bcf)
-# - results/ : résultats finaux importants (rapports QC, VCF, SnpEff, log)
-# ------------------------------------------------------------------------------
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PROJECT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
+### Sorties générées
+| Dossier | Fichiers | Outil | Contenu |
+|---|---|---|---|
+| `results/` | `fastqc_raw/*`, `fastqc_trimmed/*` | FastQC | Rapports de qualité (`.html`, `.zip`) avant et après nettoyage |
+| `results/` | `variants.vcf` | BCFtools | Variants appelés (SNP et indels) |
+| `results/` | `variants.ann.vcf`, `snpeff.html`, `snpeff.genes.txt` | SnpEff | Variants annotés, rapport HTML et tableau par gène *(générés si `$6` est fourni)* |
+| `results/` | `pipeline.log` | Pipeline | Journal complet de l'exécution (`stdout` + `stderr`) |
+| `output/` | `demux/*.fq` (ou `.fastq`), `unknown.fq` | Sabre | Lectures démultiplexées et lectures non reconnues |
+| `output/` | `trimmed/*.fastq` | Cutadapt | Lectures nettoyées |
+| `output/` | `sam/*.sam` | BWA | Alignements bruts |
+| `output/` | `bam/*.bam`, `*.sort.bam`, `*.bai` | SAMtools | Alignements binaires, triés et indexés |
+| `output/` | `variants.bcf` | BCFtools | Fichier BCF intermédiaire (`mpileup`) |
 
-OUTPUT_DIR="${PROJECT_DIR}/output"
-DEMUX_DIR="${OUTPUT_DIR}/demux"
-TRIMMED_DIR="${OUTPUT_DIR}/trimmed"
-SAM_DIR="${OUTPUT_DIR}/sam"
-BAM_DIR="${OUTPUT_DIR}/bam"
+---
 
-RESULTS_DIR="${PROJECT_DIR}/results"
-QC_RAW_DIR="${RESULTS_DIR}/fastqc_raw"
-QC_TRIM_DIR="${RESULTS_DIR}/fastqc_trimmed"
-LOG_FILE="${RESULTS_DIR}/pipeline.log"
+## 4. Dépendances et installation
 
-# Nettoie les fichiers intermédiaires et anciens rapports QC pour éviter tout mélange entre deux jeux de données
-rm -rf "${OUTPUT_DIR}" "${QC_RAW_DIR}" "${QC_TRIM_DIR}"
-mkdir -p "${DEMUX_DIR}" "${TRIMMED_DIR}" "${SAM_DIR}" "${BAM_DIR}" "${QC_RAW_DIR}" "${QC_TRIM_DIR}"
+Tous les outils (`fastqc`, `cutadapt`, `bwa`, `samtools`, `bcftools`, `snpeff`) sont regroupés dans un seul environnement Conda nommé **`devoir_2`** (`sabre` est compilé séparément).
 
-# Enregistre automatiquement toute la sortie (stdout + stderr) dans results/pipeline.log
-# tout en continuant à l'afficher en temps réel dans le terminal.
-exec > >(tee "${LOG_FILE}") 2>&1
+1. **Cloner le dépôt :**
+   ```bash
+   git clone [https://github.com/OliV-cell/Devoir_2_BVG7003.git](https://github.com/OliV-cell/Devoir_2_BVG7003.git)
+   cd Devoir_2_BVG7003
+   ```
 
-echo "=============================================="
-echo "Démarrage du pipeline : $(date)"
-echo "Nombre de CPU détectés : $NB_CPU"
-echo "Nombre de CPU utilisés pour l'analyse : $CPU"
-echo "Fichier FASTQ       : $FASTQ"
-echo "Génome de référence : $REF"
-echo "Codes-barres        : $BARCODES"
-echo "Adaptateur          : $ADAPTER"
-echo "Base SnpEff         : ${SNPEFF_DB:-Aucune (étape 8 ignorée)}"
-echo "Journal (log)       : $LOG_FILE"
+2. **Créer et activer l'environnement Conda `devoir_2` :**
+   ```bash
+   conda env create -f environment.yml
+   conda activate devoir_2
+   ```
+   *En cas de problème avec `environment.yml`, utilisez la commande manuelle :*
+   ```bash
+   conda create -n devoir_2 -c conda-forge -c bioconda fastqc cutadapt bwa samtools bcftools snpeff
+   conda activate devoir_2
+   ```
 
-# ------------------------------------------------------------------------------
-# 1. Contrôle de qualité des lectures brutes (FastQC)
-# Rôle : évaluer la qualité Phred des bases, le contenu en GC, la présence
-# d'adaptateurs et les séquences surreprésentées avant tout nettoyage.
-# ------------------------------------------------------------------------------
-echo "=============================================="
-echo "1. Contrôle de qualité sur les lectures brutes (FastQC)"
-fastqc -t "$CPU" --outdir "${QC_RAW_DIR}" "$FASTQ"
+3. **Installer Sabre manuellement** *(non disponible sur Bioconda pour `osx-arm64` — voir [Sabre](https://github.com/najoshi/sabre))* :
+   ```bash
+   mkdir -p Tools && cd Tools
+   git clone [https://github.com/najoshi/sabre.git](https://github.com/najoshi/sabre.git)
+   cd sabre && make
+   cp sabre "$CONDA_PREFIX/bin/"
+   cd ../..
+   sabre --help
+   ```
 
-# ------------------------------------------------------------------------------
-# 2. Démultiplexage des codes-barres (Sabre)
-# Rôle : séparer les lectures regroupées en un fichier par échantillon selon la
-# table de codes-barres (-b) et retirer le code-barres en 5'.
-# Les lectures non reconnues sont isolées dans output/unknown.fq (-u).
-# ------------------------------------------------------------------------------
-echo "=============================================="
-echo "2. Démultiplexage des codes-barres (Sabre)"
-(
-    cd "${DEMUX_DIR}"
-    "$SABRE" se -f "$FASTQ" -b "$BARCODES" -u "${OUTPUT_DIR}/unknown.fq"
-)
+4. **Télécharger le génome de référence (jeu de données test — *Glycine max*) :**
 
-# ------------------------------------------------------------------------------
-# 3. Coupure des adaptateurs et filtrage qualité/longueur (Cutadapt)
-# Rôle : supprimer l'adaptateur en 3' (-a), rogner les bases de qualité Phred
-# inférieure à 20 (-q 20) et rejeter les lectures trop courtes < 50 pb (-m 50)
-# afin d'améliorer la précision de l'alignement.
-# ------------------------------------------------------------------------------
-echo "=============================================="
-echo "3. Coupure des adaptateurs et filtrage (Cutadapt)"
-for file in "${DEMUX_DIR}"/*.{fq,fastq}; do
-    sample="$(basename "${file%.*}")"
-    cutadapt -j "$CPU" -a "$ADAPTER" -q 20 -m 50 -o "${TRIMMED_DIR}/${sample}.fastq" "$file"
-done
+   > [!IMPORTANT]
+   > Le génome de référence (`.fa`, ~1 Go) n'est pas inclus sur GitHub (limite de 100 Mo). Placez le fichier `Gmax_275_v2.0.fa` du cours (ou téléchargez la référence de votre choix, décompressée avec `gunzip`) dans `input_data/GBS_data/`.
+   >
+   > **Cohérence des noms de chromosomes pour SnpEff :** la version Phytozome (`Gmax_275_v2.0.fa`) nomme les chromosomes `Chr01`–`Chr20`, tandis qu'Ensembl Plants (`Glycine_max_v2.1`) utilise `1`–`20`. Assurez-vous que les noms de contigs de votre FASTA correspondent à la base SnpEff choisie.
 
-# ------------------------------------------------------------------------------
-# 4. Contrôle de qualité après découpage (FastQC)
-# Rôle : vérifier que les adaptateurs ont bien été retirés et que la qualité
-# globale des lectures filtrées est satisfaisante avant l'alignement.
-# ------------------------------------------------------------------------------
-echo "=============================================="
-echo "4. Contrôle de qualité sur les lectures nettoyées (FastQC)"
-fastqc -t "$CPU" --outdir "${QC_TRIM_DIR}" "${TRIMMED_DIR}"/*.fastq
+5. **Rendre le script exécutable :**
+   ```bash
+   chmod +x Script/Pipeline.sh
+   ```
 
-# ------------------------------------------------------------------------------
-# 5. Indexation du génome de référence et alignement des lectures (BWA)
-# Rôle : construire l'index BWA du génome de référence (uniquement si absent)
-# puis aligner chaque échantillon sur la référence avec l'algorithme BWA-MEM
-# pour générer un fichier d'alignement au format SAM.
-# ------------------------------------------------------------------------------
-echo "=============================================="
-echo "5. Indexation du génome de référence et alignement (BWA)"
-if [[ ! -f "${REF}.bwt" ]]; then
-    bwa index "$REF"
-fi
+---
 
-echo "Mapping des lectures..."
-for file in "${TRIMMED_DIR}"/*.fastq; do
-    sample="$(basename "$file" .fastq)"
-    bwa mem -t "$CPU" "$REF" "$file" > "${SAM_DIR}/${sample}.sam"
-done
+## 5. Exécution du pipeline
 
-# ------------------------------------------------------------------------------
-# 6. Conversion SAM -> BAM, tri par coordonnées et indexation (SAMtools)
-# Rôle : convertir les fichiers texte SAM en format binaire compressé BAM (-bS),
-# trier les alignements par position génomique (requis par BCFtools) et créer
-# l'index .bai pour un accès rapide.
-# Note GBS : le retrait des duplicats PCR est volontairement omis car les
-# lectures issues d'un même site de restriction partagent les mêmes positions.
-# ------------------------------------------------------------------------------
-echo "=============================================="
-echo "6. Conversion SAM vers BAM, tri et indexation (SAMtools)"
-for file in "${SAM_DIR}"/*.sam; do
-    sample="$(basename "$file" .sam)"
-    samtools view -@ "$CPU" -bS "$file" -o "${BAM_DIR}/${sample}.bam"
-    samtools sort -@ "$CPU" "${BAM_DIR}/${sample}.bam" -o "${BAM_DIR}/${sample}.sort.bam"
-    samtools index "${BAM_DIR}/${sample}.sort.bam"
-done
+Activez d'abord votre environnement Conda (`conda activate devoir_2`), puis lancez le script depuis la racine du dépôt (chemins relatifs supportés ; CPU alloués automatiquement à `NB_CPU / 2`) :
 
-# ------------------------------------------------------------------------------
-# 7. Appel de variants (BCFtools)
-# Rôle : calculer les vraisemblances de génotypes sur l'ensemble des échantillons
-# triés (mpileup -Ob -> BCF binaire), puis appeler les SNP et indels avec le
-# modèle multi-allélique (-m) en ne gardant que les sites variants (-v) au
-# format texte VCF (-Ov).
-# ------------------------------------------------------------------------------
-echo "=============================================="
-echo "7. Appel de variants (BCFtools)"
-bcftools mpileup -Ob -f "$REF" -o "${OUTPUT_DIR}/variants.bcf" "${BAM_DIR}"/*.sort.bam
-bcftools call -mv -Ov -o "${RESULTS_DIR}/variants.vcf" "${OUTPUT_DIR}/variants.bcf"
+```bash
+./Script/Pipeline.sh <lectures.fq.gz> <reference.fa> <barcodes.txt> <sabre> [adaptateur] [base_snpeff]
+```
 
-# ------------------------------------------------------------------------------
-# 8. Annotation fonctionnelle optionnelle des variants (SnpEff - Bonus)
-# Rôle : si une base génomique SnpEff est fournie en $6, télécharger la base
-# correspondante puis prédire l'impact biologique de chaque variant dans
-# variants.ann.vcf, accompagné d'un rapport statistique HTML (snpeff.html).
-# ------------------------------------------------------------------------------
-echo "=============================================="
-if [[ -n "$SNPEFF_DB" ]]; then
-    echo "8. Annotation fonctionnelle des variants (SnpEff : ${SNPEFF_DB})"
-    snpEff download "$SNPEFF_DB"
-    (
-        cd "${RESULTS_DIR}"
-        snpEff -stats "${RESULTS_DIR}/snpeff.html" "$SNPEFF_DB" "${RESULTS_DIR}/variants.vcf" > "${RESULTS_DIR}/variants.ann.vcf"
-    )
-else
-    echo "8. Annotation SnpEff ignorée (aucune base de données fournie en 6e argument)."
-fi
+| Arg. | Variable | Description | Défaut |
+|---|---|---|---|
+| `$1` | `FASTQ` | Lectures brutes (`.fq.gz` / `.fastq.gz`) | *(obligatoire)* |
+| `$2` | `REF` | Génome de référence (`.fa` / `.fasta`) | *(obligatoire)* |
+| `$3` | `BARCODES` | Fichier de codes-barres (`.txt`) | *(obligatoire)* |
+| `$4` | `SABRE` | `sabre` (si copié dans `$CONDA_PREFIX/bin/`) ou chemin relatif (ex. `Tools/sabre/sabre`) | *(obligatoire)* |
+| `$5` | `ADAPTER` | Séquence de l'adaptateur en 3' (Illumina par défaut, modifiable) | `AGATCGGAA` |
+| `$6` | `SNPEFF_DB` | Base génomique SnpEff (optionnelle ; l'étape 8 est ignorée si vide) | *(vide)* |
 
-echo "=============================================="
-echo "Pipeline terminé avec succès : $(date)"
-echo "  Fichiers intermédiaires : ${OUTPUT_DIR}"
-echo "  Résultats importants    : ${RESULTS_DIR}"
-echo "  Fichier journal (log)   : ${LOG_FILE}"
+### Exemple (jeu de données du soja avec annotation SnpEff)
+```bash
+./Script/Pipeline.sh input_data/GBS_data/FC20150701_1.fq.gz input_data/GBS_data/Gmax_275_v2.0.fa input_data/GBS_data/FC20150701_1.txt sabre AGATCGGAA Glycine_max
+```
+*(Pour exécuter sans annotation SnpEff sur un autre jeu de données, omettez simplement `$6`. Si vous n'avez pas copié `sabre` dans `$CONDA_PREFIX/bin/`, passez `Tools/sabre/sabre` en `$4`.)*
+
+---
+
+### Compréhension des résultats
+- **`results/fastqc_raw/` et `results/fastqc_trimmed/` :** ouvrez les fichiers `*_fastqc.html` dans un navigateur pour comparer la qualité des bases et confirmer le retrait des adaptateurs après `Cutadapt`.
+- **`results/variants.vcf` :** fichier tabulé standard contenant chaque variant détecté (`CHROM`, `POS`, `REF`, `ALT`, `QUAL`, `INFO`, et les génotypes par échantillon). Pour compter les variants : `grep -v '^#' results/variants.vcf | wc -l`.
+- **`results/variants.ann.vcf`, `results/snpeff.html` et `results/snpeff.genes.txt` :** enrichissent chaque variant avec le champ `ANN=` (gène touché, type d'effet et impact : `HIGH`, `MODERATE`, `LOW`, `MODIFIER`) et résument les statistiques dans le rapport HTML et le tableau TSV par gène. Pour vérifier que l'annotation a bien été appliquée : `grep -m 5 'ANN=' results/variants.ann.vcf`.
+
+---
+
+## 6. Fichier journal (logs) et dépannage
+
+### Fichier journal automatique
+Le script utilise `set -euo pipefail` (arrêt immédiat en cas d'erreur) et enregistre automatiquement l'intégralité de son exécution dans **`results/pipeline.log`** (via `tee`), incluant les paramètres utilisés, l'horodatage et tous les messages d'erreur ou d'avertissement des outils.
+
+### Dépannage rapide
+- **Outil introuvable (`command not found`) :** vérifiez que l'environnement Conda est activé (`conda activate devoir_2`).
+- **Sabre introuvable :** compilez `sabre` dans `Tools/sabre` (section 4.3) et passez `sabre` (si copié dans `$CONDA_PREFIX/bin/`) ou `Tools/sabre/sabre` en `$4`.
+- **SnpEff introuvable :** le script détecte automatiquement `snpEff` et `snpeff` ; vérifiez toutefois que le paquet est installé dans l'environnement actif (`which snpEff snpeff`).
+- **0 variant annoté dans `variants.ann.vcf` (`ERROR_CHROMOSOME_NOT_FOUND`) :** les noms de chromosomes du génome de référence (ex. `Chr01` vs `1`) ne correspondent pas à la base SnpEff choisie.
+- **VCF vide :** vérifiez le taux d'alignement avec `samtools flagstat output/bam/<echantillon>.sort.bam`.
+
+Pour le détail complet de chaque étape, les avertissements attendus et les solutions de dépannage, consultez [WIKI.md](WIKI.md) ou l'[onglet Wiki du dépôt](https://github.com/OliV-cell/Devoir_2_BVG7003/wiki).
