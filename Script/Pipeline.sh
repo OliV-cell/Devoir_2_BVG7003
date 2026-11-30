@@ -1,5 +1,5 @@
 #!/bin/bash
-set -euo pipefail
+set -euo pipefail # détection des erreurs critique et arret du script
 
 eval "$(conda shell.bash hook)"
 conda activate devoir_2
@@ -7,16 +7,16 @@ conda activate devoir_2
 # Choix du nombre de CPU
 get_cpu_count() {
     if command -v nproc >/dev/null 2>&1; then
-        # Linux et Windows (Git Bash / MSYS2 / WSL)
+        # Linux et Windows
         nproc
     elif command -v sysctl >/dev/null 2>&1; then
-        # macOS (et FreeBSD)
+        # macOS
         sysctl -n hw.ncpu
     elif [[ -n "${NUMBER_OF_PROCESSORS:-}" ]]; then
-        # Fallback natif Windows si nproc est absent
+        # Fallback natif Windows 
         echo "$NUMBER_OF_PROCESSORS"
     else
-        # Valeur par défaut de sécurité
+        # Valeur par défaut
         echo 1
     fi
 }
@@ -44,11 +44,11 @@ else
     SABRE="$4"
 fi
 
-# Adaptateur Illumina ($5) et base de données SnpEff ($6) — valeurs par défaut modifiables au besoin
-ADAPTER="${5:-AGATCGGAA}"
-SNPEFF_DB="${6:-Glycine_max}"
+# Adaptateur Illumina ($5) et base de données SnpEff ($6)
+ADAPTER="${5:-AGATCGGAA}"  #illumina par défaut
+SNPEFF_DB="${6:-Glycine_max}" #Soybean par defaut
 
-# Dossiers de sortie toujours créés à la racine du projet (en dehors de Script/)
+# Dossiers de sortie 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
@@ -91,13 +91,14 @@ echo "=============================================="
 echo "4. Contrôle de qualité sur les lectures sans adaptateur"
 fastqc -t "$CPU" --outdir "${QC_TRIM_DIR}" "${TRIMMED_DIR}"/*.fastq
 
-# 5. Indexation du génome de référence (si absente) et alignement des lectures (BWA)
+# 5. Indexation du génome de référence et alignement des lectures (BWA)
 echo "=============================================="
 echo "5. Indexation du génome de référence et alignement des lectures"
 if [[ ! -f "${REF}.bwt" ]]; then
     bwa index "$REF"
 fi
 
+# alignement/mapping
 echo "=============================================="
 echo "Mapping des lectures"
 for file in "${TRIMMED_DIR}"/*.fastq; do
@@ -105,7 +106,7 @@ for file in "${TRIMMED_DIR}"/*.fastq; do
     bwa mem -t "$CPU" "$REF" "$file" > "${SAM_DIR}/${sample}.sam"
 done
 
-# 6. Conversion SAM vers BAM, tri et indexation (SAMtools)
+# 6. Conversion SAM vers BAM
 echo "=============================================="
 echo "6. Conversion SAM vers BAM, tri et indexation"
 for file in "${SAM_DIR}"/*.sam; do
@@ -121,7 +122,7 @@ echo "7. Appel de variants (BCFtools)"
 bcftools mpileup -Ob -f "$REF" -o "${OUTPUT_DIR}/variants.bcf" "${BAM_DIR}"/*.sort.bam
 bcftools call -mv -Ov -o "${RESULTS_DIR}/variants.vcf" "${OUTPUT_DIR}/variants.bcf"
 
-# 8. Annotation des variants (SnpEff - Bonus)
+# 8. Annotation des variants (SnpEff)
 echo "=============================================="
 echo "8. Annotation des variants (SnpEff)"
 snpEff download "$SNPEFF_DB"
