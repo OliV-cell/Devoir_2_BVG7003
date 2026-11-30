@@ -78,8 +78,8 @@ Tous les outils (`fastqc`, `cutadapt`, `bwa`, `samtools`, `bcftools`, `snpeff`) 
 
 1. **Cloner le dépôt :**
    ```bash
-   git clone [https://github.com/OliV-cell/Devoir_2_BVG7003.git](https://github.com/OliV-cell/Devoir_2_BVG7003.git)
-   cd Devoir_2_BVG7003
+  git clone https://github.com/OliV-cell/Devoir_2_BVG7003.git
+  cd Devoir_2_BVG7003
    ```
 
 2. **Créer et activer l'environnement Conda `devoir_2` :**
@@ -95,12 +95,12 @@ Tous les outils (`fastqc`, `cutadapt`, `bwa`, `samtools`, `bcftools`, `snpeff`) 
 
 3. **Installer Sabre manuellement** *(non disponible sur Bioconda pour `osx-arm64` — voir [Sabre](https://github.com/najoshi/sabre))* :
    ```bash
-   mkdir -p Tools && cd Tools
-   git clone [https://github.com/najoshi/sabre.git](https://github.com/najoshi/sabre.git)
-   cd sabre && make
-   cp sabre "$CONDA_PREFIX/bin/"
-   cd ../..
-   sabre --help
+ mkdir -p Tools && cd Tools
+ git clone https://github.com/najoshi/sabre.git
+ cd sabre && make
+ cp sabre "$CONDA_PREFIX/bin/"
+ cd ../..
+ sabre --help
    ```
 
 4. **Télécharger le génome de référence (jeu de données test — *Glycine max*) :**
