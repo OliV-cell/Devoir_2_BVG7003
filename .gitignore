@@ -20,3 +20,4 @@ output/
 results/fastqc_raw/
 results/fastqc_trimmed/
 !results/snpeff.html
+test/
