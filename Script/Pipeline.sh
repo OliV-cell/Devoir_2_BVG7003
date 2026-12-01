@@ -11,6 +11,12 @@
 set -euo pipefail
 shopt -s nullglob
 
+# Active l'environnement Conda 'devoir_2' s'il est disponible et pas encore actif
+if [[ "${CONDA_DEFAULT_ENV:-}" != "devoir_2" ]] && command -v conda >/dev/null 2>&1; then
+    eval "$(conda shell.bash hook)"
+    conda activate devoir_2
+fi
+
 # Vérification des 4 arguments obligatoires
 if (( $# < 4 )); then
     echo "Usage: $0 <lectures.fq.gz> <reference.fa> <barcodes.txt> <sabre> [adaptateur] [base_snpeff]" >&2
