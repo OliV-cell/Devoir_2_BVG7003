@@ -1,13 +1,13 @@
 ==============================================
-Démarrage du pipeline : Mon Nov 30 10:28:05 EST 2026
-Nombre de CPU détectés : 18
-Nombre de CPU utilisés pour l'analyse : 9
-Fichier FASTQ       : /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/FC20150701_1.fq.gz
-Génome de référence : /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa
-Codes-barres        : /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/FC20150701_1.txt
-Adaptateur          : AGATCGGAA
-Base SnpEff         : Glycine_max
-Journal (log)       : /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/results/pipeline.log
+Démarrage du pipeline : Tue Dec  1 09:53:16 EST 2026
+Nombre de CPU détectés : 12
+Nombre de CPU utilisés : 6
+Fichier FASTQ          : /Users/laura/BVG-7003/Devoir_2_BVG7003/input_data/GBS_data/FC20150701_1.fq.gz
+Génome de référence    : /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa
+Codes-barres           : /Users/laura/BVG-7003/Devoir_2_BVG7003/input_data/GBS_data/FC20150701_1.txt
+Adaptateur             : AGATCGGAA
+Base SnpEff            : Glycine_max
+Journal (log)          : /Users/laura/BVG-7003/Devoir_2_BVG7003/results/pipeline.log
 ==============================================
 1. Contrôle de qualité sur les lectures brutes (FastQC)
 Started analysis of FC20150701_1.fq.gz
@@ -98,8 +98,8 @@ Number of mismatches allowed: 0
 ==============================================
 3. Coupure des adaptateurs et filtrage (Cutadapt)
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC09.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC09.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC09.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC09.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -157,8 +157,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC10.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC10.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC10.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC10.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -219,8 +219,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC11.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC11.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC11.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC11.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -279,8 +279,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC12.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC12.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC12.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC12.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -342,8 +342,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC13.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC13.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC13.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC13.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -401,8 +401,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC14.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC14.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC14.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC14.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -463,8 +463,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC15.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC15.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC15.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC15.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -522,8 +522,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC16.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC16.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC16.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC16.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -581,8 +581,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC17.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC17.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC17.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC17.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -641,8 +641,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC18.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC18.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC18.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC18.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -699,8 +699,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC19.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC19.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC19.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC19.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -760,8 +760,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC20.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC20.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC20.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC20.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -820,8 +820,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC21.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC21.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC21.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC21.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -883,8 +883,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC22.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC22.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC22.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC22.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -943,8 +943,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC23.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC23.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC23.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC23.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -1003,8 +1003,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC24.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC24.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC24.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC24.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -1062,8 +1062,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC25.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC25.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC25.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC25.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -1122,8 +1122,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC26.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC26.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC26.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC26.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -1184,8 +1184,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC27.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC27.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC27.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC27.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -1244,8 +1244,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC28.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC28.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC28.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC28.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -1308,8 +1308,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC29.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC29.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC29.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC29.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -1366,8 +1366,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC30.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC30.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC30.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC30.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -1426,8 +1426,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC31.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC31.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC31.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC31.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -1486,8 +1486,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC32.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC32.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC32.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC32.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -1550,8 +1550,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC41.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC41.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC41.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC41.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -1610,8 +1610,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC42.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC42.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC42.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC42.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -1672,8 +1672,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC43.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC43.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC43.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC43.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -1732,8 +1732,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC44.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC44.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC44.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC44.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -1792,8 +1792,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC45.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC45.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC45.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC45.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -1851,8 +1851,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC46.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC46.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC46.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC46.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -1913,8 +1913,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC47.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC47.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC47.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC47.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -1977,8 +1977,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC48.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC48.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC48.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC48.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -2040,8 +2040,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC49.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC49.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC49.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC49.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -2098,8 +2098,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC50.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC50.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC50.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC50.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -2155,8 +2155,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC51.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC51.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC51.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC51.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -2216,8 +2216,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC52.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC52.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC52.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC52.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -2273,8 +2273,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC53.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC53.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC53.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC53.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -2334,8 +2334,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC54.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC54.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC54.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC54.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -2396,8 +2396,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC55.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC55.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC55.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC55.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -2454,8 +2454,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC56.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC56.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC56.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC56.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -2513,8 +2513,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC57.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC57.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC57.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC57.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -2573,8 +2573,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC58.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC58.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC58.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC58.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -2635,8 +2635,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC59.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC59.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC59.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC59.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -2698,8 +2698,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC60.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC60.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC60.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC60.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -2756,8 +2756,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC61.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC61.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC61.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC61.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -2815,8 +2815,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC62.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC62.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC62.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC62.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -2879,8 +2879,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC63.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC63.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC63.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC63.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -2938,8 +2938,8 @@ WARNING:
     One or more of your adapter sequences may be incomplete.
     Please see the detailed output above.
 This is cutadapt 5.2 with Python 3.13.18
-Command line parameters: -j 9 -a AGATCGGAA -q 20 -m 50 -o /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC64.fastq /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/demux/FC20150701_1_BC64.fq
-Processing single-end reads on 9 cores ...
+Command line parameters: -j 6 -a AGATCGGAA -q 20 -m 50 -o /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC64.fastq /Users/laura/BVG-7003/Devoir_2_BVG7003/output/demux/FC20150701_1_BC64.fq
+Processing single-end reads on 6 cores ...
 
 === Summary ===
 
@@ -3254,11 +3254,11 @@ Started analysis of FC20150701_1_BC50.fastq
 Analysis complete for FC20150701_1_BC50.fastq
 Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
 Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
+Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
 Started analysis of FC20150701_1_BC51.fastq
 Approx 50% complete for FC20150701_1_BC51.fastq
 Analysis complete for FC20150701_1_BC51.fastq
-Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
-Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
 Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
 Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
 Using Phred32 encoding your lowest quality is 36 could this file be Phred64 encoded?
@@ -3365,382 +3365,345 @@ Using Phred32 encoding your lowest quality is 36 could this file be Phred64 enco
 [WARNING] Above 4 threads you should use a multiple of 4 (so 4, 8, 12 etc) for maximum benefit
 ==============================================
 5. Indexation du génome de référence et alignement (BWA)
-[bwa_index] Pack FASTA... 3.32 sec
-[bwa_index] Construct BWT for the packed sequence...
-[BWTIncCreate] textLength=1956982540, availableWord=149700196
-[BWTIncConstructFromPacked] 10 iterations done. 99999996 characters processed.
-[BWTIncConstructFromPacked] 20 iterations done. 199999996 characters processed.
-[BWTIncConstructFromPacked] 30 iterations done. 299999996 characters processed.
-[BWTIncConstructFromPacked] 40 iterations done. 399999996 characters processed.
-[BWTIncConstructFromPacked] 50 iterations done. 499999996 characters processed.
-[BWTIncConstructFromPacked] 60 iterations done. 599999996 characters processed.
-[BWTIncConstructFromPacked] 70 iterations done. 699999996 characters processed.
-[BWTIncConstructFromPacked] 80 iterations done. 799999996 characters processed.
-[BWTIncConstructFromPacked] 90 iterations done. 899999996 characters processed.
-[BWTIncConstructFromPacked] 100 iterations done. 999999996 characters processed.
-[BWTIncConstructFromPacked] 110 iterations done. 1099999996 characters processed.
-[BWTIncConstructFromPacked] 120 iterations done. 1199999996 characters processed.
-[BWTIncConstructFromPacked] 130 iterations done. 1299772620 characters processed.
-[BWTIncConstructFromPacked] 140 iterations done. 1391933676 characters processed.
-[BWTIncConstructFromPacked] 150 iterations done. 1473842652 characters processed.
-[BWTIncConstructFromPacked] 160 iterations done. 1546639564 characters processed.
-[BWTIncConstructFromPacked] 170 iterations done. 1611337628 characters processed.
-[BWTIncConstructFromPacked] 180 iterations done. 1668837452 characters processed.
-[BWTIncConstructFromPacked] 190 iterations done. 1719939388 characters processed.
-[BWTIncConstructFromPacked] 200 iterations done. 1765354908 characters processed.
-[BWTIncConstructFromPacked] 210 iterations done. 1805716300 characters processed.
-[BWTIncConstructFromPacked] 220 iterations done. 1841585564 characters processed.
-[BWTIncConstructFromPacked] 230 iterations done. 1873462220 characters processed.
-[BWTIncConstructFromPacked] 240 iterations done. 1901790284 characters processed.
-[BWTIncConstructFromPacked] 250 iterations done. 1926964268 characters processed.
-[BWTIncConstructFromPacked] 260 iterations done. 1949334972 characters processed.
-[bwt_gen] Finished constructing BWT in 264 iterations.
-[bwa_index] 353.96 seconds elapse.
-[bwa_index] Update BWT... 2.56 sec
-[bwa_index] Pack forward-only FASTA... 1.75 sec
-[bwa_index] Construct SA from BWT and Occ... 230.34 sec
-[main] Version: 0.7.19-r1273
-[main] CMD: bwa index /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa
-[main] Real time: 592.618 sec; CPU: 591.942 sec
 Mapping des lectures...
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 1631 sequences (177610 bp)...
-[M::mem_process_seqs] Processed 1631 reads in 0.329 CPU sec, 0.038 real sec
+[M::mem_process_seqs] Processed 1631 reads in 0.717 CPU sec, 0.151 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC09.fastq
-[main] Real time: 0.174 sec; CPU: 0.464 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC09.fastq
+[main] Real time: 0.690 sec; CPU: 1.076 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 1831 sequences (200346 bp)...
-[M::mem_process_seqs] Processed 1831 reads in 0.286 CPU sec, 0.034 real sec
+[M::mem_process_seqs] Processed 1831 reads in 0.416 CPU sec, 0.080 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC10.fastq
-[main] Real time: 0.168 sec; CPU: 0.421 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC10.fastq
+[main] Real time: 0.329 sec; CPU: 0.648 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 2038 sequences (223052 bp)...
-[M::mem_process_seqs] Processed 2038 reads in 0.326 CPU sec, 0.038 real sec
+[M::mem_process_seqs] Processed 2038 reads in 0.406 CPU sec, 0.075 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC11.fastq
-[main] Real time: 0.172 sec; CPU: 0.461 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC11.fastq
+[main] Real time: 0.320 sec; CPU: 0.641 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 2969 sequences (326043 bp)...
-[M::mem_process_seqs] Processed 2969 reads in 0.495 CPU sec, 0.057 real sec
+[M::mem_process_seqs] Processed 2969 reads in 0.516 CPU sec, 0.088 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC12.fastq
-[main] Real time: 0.194 sec; CPU: 0.634 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC12.fastq
+[main] Real time: 0.290 sec; CPU: 0.718 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 1677 sequences (183852 bp)...
-[M::mem_process_seqs] Processed 1677 reads in 0.304 CPU sec, 0.035 real sec
+[M::mem_process_seqs] Processed 1677 reads in 0.310 CPU sec, 0.055 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC13.fastq
-[main] Real time: 0.169 sec; CPU: 0.439 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC13.fastq
+[main] Real time: 0.249 sec; CPU: 0.502 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 2507 sequences (273891 bp)...
-[M::mem_process_seqs] Processed 2507 reads in 0.344 CPU sec, 0.039 real sec
+[M::mem_process_seqs] Processed 2507 reads in 0.360 CPU sec, 0.062 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC14.fastq
-[main] Real time: 0.176 sec; CPU: 0.481 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC14.fastq
+[main] Real time: 0.254 sec; CPU: 0.552 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 1963 sequences (214332 bp)...
-[M::mem_process_seqs] Processed 1963 reads in 0.292 CPU sec, 0.035 real sec
+[M::mem_process_seqs] Processed 1963 reads in 0.294 CPU sec, 0.050 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC15.fastq
-[main] Real time: 0.169 sec; CPU: 0.428 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC15.fastq
+[main] Real time: 0.246 sec; CPU: 0.489 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 1622 sequences (176283 bp)...
-[M::mem_process_seqs] Processed 1622 reads in 0.247 CPU sec, 0.029 real sec
+[M::mem_process_seqs] Processed 1622 reads in 0.254 CPU sec, 0.045 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC16.fastq
-[main] Real time: 0.161 sec; CPU: 0.380 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC16.fastq
+[main] Real time: 0.240 sec; CPU: 0.450 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 1473 sequences (162181 bp)...
-[M::mem_process_seqs] Processed 1473 reads in 0.240 CPU sec, 0.029 real sec
+[M::mem_process_seqs] Processed 1473 reads in 0.265 CPU sec, 0.047 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC17.fastq
-[main] Real time: 0.163 sec; CPU: 0.375 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC17.fastq
+[main] Real time: 0.241 sec; CPU: 0.459 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 1461 sequences (160647 bp)...
-[M::mem_process_seqs] Processed 1461 reads in 0.241 CPU sec, 0.028 real sec
+[M::mem_process_seqs] Processed 1461 reads in 0.254 CPU sec, 0.044 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC18.fastq
-[main] Real time: 0.161 sec; CPU: 0.376 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC18.fastq
+[main] Real time: 0.236 sec; CPU: 0.446 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 1789 sequences (196482 bp)...
-[M::mem_process_seqs] Processed 1789 reads in 0.295 CPU sec, 0.034 real sec
+[M::mem_process_seqs] Processed 1789 reads in 0.308 CPU sec, 0.053 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC19.fastq
-[main] Real time: 0.166 sec; CPU: 0.428 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC19.fastq
+[main] Real time: 0.250 sec; CPU: 0.503 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 2166 sequences (237760 bp)...
-[M::mem_process_seqs] Processed 2166 reads in 0.315 CPU sec, 0.036 real sec
+[M::mem_process_seqs] Processed 2166 reads in 0.325 CPU sec, 0.056 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC20.fastq
-[main] Real time: 0.172 sec; CPU: 0.453 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC20.fastq
+[main] Real time: 0.246 sec; CPU: 0.514 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 2346 sequences (259711 bp)...
-[M::mem_process_seqs] Processed 2346 reads in 0.376 CPU sec, 0.045 real sec
+[M::mem_process_seqs] Processed 2346 reads in 0.381 CPU sec, 0.065 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC21.fastq
-[main] Real time: 0.177 sec; CPU: 0.509 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC21.fastq
+[main] Real time: 0.257 sec; CPU: 0.571 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 2989 sequences (330456 bp)...
-[M::mem_process_seqs] Processed 2989 reads in 0.538 CPU sec, 0.062 real sec
+[M::mem_process_seqs] Processed 2989 reads in 0.551 CPU sec, 0.094 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC22.fastq
-[main] Real time: 0.194 sec; CPU: 0.670 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC22.fastq
+[main] Real time: 0.287 sec; CPU: 0.743 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 1340 sequences (145273 bp)...
-[M::mem_process_seqs] Processed 1340 reads in 0.263 CPU sec, 0.032 real sec
+[M::mem_process_seqs] Processed 1340 reads in 0.299 CPU sec, 0.053 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC23.fastq
-[main] Real time: 0.164 sec; CPU: 0.397 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC23.fastq
+[main] Real time: 0.265 sec; CPU: 0.506 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 1649 sequences (179883 bp)...
-[M::mem_process_seqs] Processed 1649 reads in 0.265 CPU sec, 0.030 real sec
+[M::mem_process_seqs] Processed 1649 reads in 0.293 CPU sec, 0.052 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC24.fastq
-[main] Real time: 0.163 sec; CPU: 0.399 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC24.fastq
+[main] Real time: 0.261 sec; CPU: 0.498 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 2698 sequences (297121 bp)...
-[M::mem_process_seqs] Processed 2698 reads in 0.459 CPU sec, 0.052 real sec
+[M::mem_process_seqs] Processed 2698 reads in 0.499 CPU sec, 0.086 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC25.fastq
-[main] Real time: 0.186 sec; CPU: 0.594 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC25.fastq
+[main] Real time: 0.285 sec; CPU: 0.697 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 3532 sequences (390517 bp)...
-[M::mem_process_seqs] Processed 3532 reads in 0.574 CPU sec, 0.065 real sec
+[M::mem_process_seqs] Processed 3532 reads in 0.580 CPU sec, 0.100 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC26.fastq
-[main] Real time: 0.200 sec; CPU: 0.710 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC26.fastq
+[main] Real time: 0.293 sec; CPU: 0.772 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 2691 sequences (294734 bp)...
-[M::mem_process_seqs] Processed 2691 reads in 0.414 CPU sec, 0.048 real sec
+[M::mem_process_seqs] Processed 2691 reads in 0.425 CPU sec, 0.075 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC27.fastq
-[main] Real time: 0.182 sec; CPU: 0.549 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC27.fastq
+[main] Real time: 0.269 sec; CPU: 0.620 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 2650 sequences (290205 bp)...
-[M::mem_process_seqs] Processed 2650 reads in 0.400 CPU sec, 0.045 real sec
+[M::mem_process_seqs] Processed 2650 reads in 0.412 CPU sec, 0.070 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC28.fastq
-[main] Real time: 0.179 sec; CPU: 0.535 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC28.fastq
+[main] Real time: 0.262 sec; CPU: 0.604 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 1278 sequences (140934 bp)...
-[M::mem_process_seqs] Processed 1278 reads in 0.234 CPU sec, 0.030 real sec
+[M::mem_process_seqs] Processed 1278 reads in 0.233 CPU sec, 0.042 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC29.fastq
-[main] Real time: 0.165 sec; CPU: 0.368 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC29.fastq
+[main] Real time: 0.228 sec; CPU: 0.419 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 2001 sequences (220745 bp)...
-[M::mem_process_seqs] Processed 2001 reads in 0.310 CPU sec, 0.037 real sec
+[M::mem_process_seqs] Processed 2001 reads in 0.322 CPU sec, 0.055 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC30.fastq
-[main] Real time: 0.171 sec; CPU: 0.445 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC30.fastq
+[main] Real time: 0.255 sec; CPU: 0.511 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 2231 sequences (246329 bp)...
-[M::mem_process_seqs] Processed 2231 reads in 0.316 CPU sec, 0.038 real sec
+[M::mem_process_seqs] Processed 2231 reads in 0.314 CPU sec, 0.053 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC31.fastq
-[main] Real time: 0.171 sec; CPU: 0.450 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC31.fastq
+[main] Real time: 0.244 sec; CPU: 0.505 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 2732 sequences (301901 bp)...
-[M::mem_process_seqs] Processed 2732 reads in 0.418 CPU sec, 0.049 real sec
+[M::mem_process_seqs] Processed 2732 reads in 0.413 CPU sec, 0.072 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC32.fastq
-[main] Real time: 0.184 sec; CPU: 0.554 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC32.fastq
+[main] Real time: 0.259 sec; CPU: 0.601 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 2536 sequences (277625 bp)...
-[M::mem_process_seqs] Processed 2536 reads in 0.462 CPU sec, 0.053 real sec
+[M::mem_process_seqs] Processed 2536 reads in 0.459 CPU sec, 0.079 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC41.fastq
-[main] Real time: 0.188 sec; CPU: 0.598 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC41.fastq
+[main] Real time: 0.264 sec; CPU: 0.644 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 3072 sequences (341283 bp)...
-[M::mem_process_seqs] Processed 3072 reads in 0.511 CPU sec, 0.059 real sec
+[M::mem_process_seqs] Processed 3072 reads in 0.508 CPU sec, 0.086 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC42.fastq
-[main] Real time: 0.193 sec; CPU: 0.646 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC42.fastq
+[main] Real time: 0.274 sec; CPU: 0.697 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 2430 sequences (267594 bp)...
-[M::mem_process_seqs] Processed 2430 reads in 0.413 CPU sec, 0.048 real sec
+[M::mem_process_seqs] Processed 2430 reads in 0.416 CPU sec, 0.071 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC43.fastq
-[main] Real time: 0.183 sec; CPU: 0.548 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC43.fastq
+[main] Real time: 0.265 sec; CPU: 0.609 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 2351 sequences (258889 bp)...
-[M::mem_process_seqs] Processed 2351 reads in 0.417 CPU sec, 0.048 real sec
+[M::mem_process_seqs] Processed 2351 reads in 0.400 CPU sec, 0.069 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC44.fastq
-[main] Real time: 0.183 sec; CPU: 0.553 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC44.fastq
+[main] Real time: 0.261 sec; CPU: 0.592 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 2130 sequences (231318 bp)...
-[M::mem_process_seqs] Processed 2130 reads in 0.354 CPU sec, 0.040 real sec
+[M::mem_process_seqs] Processed 2130 reads in 0.364 CPU sec, 0.064 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC45.fastq
-[main] Real time: 0.174 sec; CPU: 0.489 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC45.fastq
+[main] Real time: 0.255 sec; CPU: 0.556 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 1998 sequences (218553 bp)...
-[M::mem_process_seqs] Processed 1998 reads in 0.305 CPU sec, 0.036 real sec
+[M::mem_process_seqs] Processed 1998 reads in 0.397 CPU sec, 0.095 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC46.fastq
-[main] Real time: 0.167 sec; CPU: 0.438 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC46.fastq
+[main] Real time: 0.290 sec; CPU: 0.590 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 2161 sequences (235310 bp)...
-[M::mem_process_seqs] Processed 2161 reads in 0.350 CPU sec, 0.040 real sec
+[M::mem_process_seqs] Processed 2161 reads in 0.359 CPU sec, 0.061 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC47.fastq
-[main] Real time: 0.174 sec; CPU: 0.486 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC47.fastq
+[main] Real time: 0.261 sec; CPU: 0.558 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 2601 sequences (288407 bp)...
-[M::mem_process_seqs] Processed 2601 reads in 0.427 CPU sec, 0.050 real sec
+[M::mem_process_seqs] Processed 2601 reads in 0.437 CPU sec, 0.076 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC48.fastq
-[main] Real time: 0.182 sec; CPU: 0.560 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC48.fastq
+[main] Real time: 0.269 sec; CPU: 0.629 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 1748 sequences (192735 bp)...
-[M::mem_process_seqs] Processed 1748 reads in 0.293 CPU sec, 0.034 real sec
+[M::mem_process_seqs] Processed 1748 reads in 0.303 CPU sec, 0.053 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC49.fastq
-[main] Real time: 0.169 sec; CPU: 0.429 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC49.fastq
+[main] Real time: 0.251 sec; CPU: 0.500 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 993 sequences (108501 bp)...
-[M::mem_process_seqs] Processed 993 reads in 0.160 CPU sec, 0.019 real sec
+[M::mem_process_seqs] Processed 993 reads in 0.164 CPU sec, 0.029 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC50.fastq
-[main] Real time: 0.152 sec; CPU: 0.294 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC50.fastq
+[main] Real time: 0.224 sec; CPU: 0.359 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 1934 sequences (211933 bp)...
-[M::mem_process_seqs] Processed 1934 reads in 0.322 CPU sec, 0.039 real sec
+[M::mem_process_seqs] Processed 1934 reads in 0.331 CPU sec, 0.058 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC51.fastq
-[main] Real time: 0.173 sec; CPU: 0.458 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC51.fastq
+[main] Real time: 0.251 sec; CPU: 0.523 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 1339 sequences (146881 bp)...
-[M::mem_process_seqs] Processed 1339 reads in 0.208 CPU sec, 0.025 real sec
+[M::mem_process_seqs] Processed 1339 reads in 0.222 CPU sec, 0.042 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC52.fastq
-[main] Real time: 0.158 sec; CPU: 0.343 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC52.fastq
+[main] Real time: 0.231 sec; CPU: 0.411 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 2293 sequences (254596 bp)...
-[M::mem_process_seqs] Processed 2293 reads in 0.379 CPU sec, 0.043 real sec
+[M::mem_process_seqs] Processed 2293 reads in 0.388 CPU sec, 0.069 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC53.fastq
-[main] Real time: 0.177 sec; CPU: 0.514 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC53.fastq
+[main] Real time: 0.264 sec; CPU: 0.582 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 3908 sequences (427908 bp)...
-[M::mem_process_seqs] Processed 3908 reads in 0.657 CPU sec, 0.075 real sec
+[M::mem_process_seqs] Processed 3908 reads in 0.704 CPU sec, 0.127 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC54.fastq
-[main] Real time: 0.212 sec; CPU: 0.795 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC54.fastq
+[main] Real time: 0.330 sec; CPU: 0.906 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 1953 sequences (214691 bp)...
-[M::mem_process_seqs] Processed 1953 reads in 0.371 CPU sec, 0.045 real sec
+[M::mem_process_seqs] Processed 1953 reads in 0.384 CPU sec, 0.068 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC55.fastq
-[main] Real time: 0.180 sec; CPU: 0.507 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC55.fastq
+[main] Real time: 0.265 sec; CPU: 0.579 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 1909 sequences (207224 bp)...
-[M::mem_process_seqs] Processed 1909 reads in 0.321 CPU sec, 0.038 real sec
+[M::mem_process_seqs] Processed 1909 reads in 0.329 CPU sec, 0.059 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC56.fastq
-[main] Real time: 0.172 sec; CPU: 0.457 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC56.fastq
+[main] Real time: 0.246 sec; CPU: 0.515 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 2149 sequences (238634 bp)...
-[M::mem_process_seqs] Processed 2149 reads in 0.389 CPU sec, 0.045 real sec
+[M::mem_process_seqs] Processed 2149 reads in 0.386 CPU sec, 0.067 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC57.fastq
-[main] Real time: 0.180 sec; CPU: 0.525 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC57.fastq
+[main] Real time: 0.255 sec; CPU: 0.573 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 1667 sequences (178279 bp)...
-[M::mem_process_seqs] Processed 1667 reads in 0.306 CPU sec, 0.036 real sec
+[M::mem_process_seqs] Processed 1667 reads in 0.303 CPU sec, 0.052 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC58.fastq
-[main] Real time: 0.171 sec; CPU: 0.441 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC58.fastq
+[main] Real time: 0.242 sec; CPU: 0.492 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 2167 sequences (236090 bp)...
-[M::mem_process_seqs] Processed 2167 reads in 0.341 CPU sec, 0.039 real sec
+[M::mem_process_seqs] Processed 2167 reads in 0.333 CPU sec, 0.057 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC59.fastq
-[main] Real time: 0.174 sec; CPU: 0.477 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC59.fastq
+[main] Real time: 0.249 sec; CPU: 0.525 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 1220 sequences (134026 bp)...
-[M::mem_process_seqs] Processed 1220 reads in 0.203 CPU sec, 0.024 real sec
+[M::mem_process_seqs] Processed 1220 reads in 0.201 CPU sec, 0.035 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC60.fastq
-[main] Real time: 0.159 sec; CPU: 0.339 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC60.fastq
+[main] Real time: 0.228 sec; CPU: 0.393 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 2192 sequences (240061 bp)...
-[M::mem_process_seqs] Processed 2192 reads in 0.329 CPU sec, 0.038 real sec
+[M::mem_process_seqs] Processed 2192 reads in 0.342 CPU sec, 0.059 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC61.fastq
-[main] Real time: 0.171 sec; CPU: 0.463 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC61.fastq
+[main] Real time: 0.258 sec; CPU: 0.539 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 2994 sequences (327686 bp)...
-[M::mem_process_seqs] Processed 2994 reads in 0.434 CPU sec, 0.051 real sec
+[M::mem_process_seqs] Processed 2994 reads in 0.449 CPU sec, 0.077 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC62.fastq
-[main] Real time: 0.187 sec; CPU: 0.571 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC62.fastq
+[main] Real time: 0.271 sec; CPU: 0.641 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 1350 sequences (148885 bp)...
-[M::mem_process_seqs] Processed 1350 reads in 0.205 CPU sec, 0.024 real sec
+[M::mem_process_seqs] Processed 1350 reads in 0.210 CPU sec, 0.037 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC63.fastq
-[main] Real time: 0.158 sec; CPU: 0.340 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC63.fastq
+[main] Real time: 0.227 sec; CPU: 0.400 sec
 [M::bwa_idx_load_from_disk] read 0 ALT contigs
 [M::process] read 2185 sequences (237485 bp)...
-[M::mem_process_seqs] Processed 2185 reads in 0.322 CPU sec, 0.039 real sec
+[M::mem_process_seqs] Processed 2185 reads in 0.327 CPU sec, 0.057 real sec
 [main] Version: 0.7.19-r1273
-[main] CMD: bwa mem -t 9 /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/input_data/GBS_data/Gmax_275_v2.0.fa /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output/trimmed/FC20150701_1_BC64.fastq
-[main] Real time: 0.171 sec; CPU: 0.456 sec
+[main] CMD: bwa mem -t 6 /Users/laura/BVG-7003/Devoir2_BVG-7003/refgenome/Gmax_275_v2.0.fa /Users/laura/BVG-7003/Devoir_2_BVG7003/output/trimmed/FC20150701_1_BC64.fastq
+[main] Real time: 0.250 sec; CPU: 0.519 sec
 ==============================================
 6. Conversion SAM vers BAM, tri et indexation (SAMtools)
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
-[bam_sort_core] merging from 0 files and 9 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
+[bam_sort_core] merging from 0 files and 6 in-memory blocks...
 ==============================================
 7. Appel de variants (BCFtools)
 [mpileup] 48 samples in 48 input files
@@ -3749,7 +3712,7 @@ Note: none of --samples-file, --ploidy or --ploidy-file given, assuming all site
 ==============================================
 8. Annotation fonctionnelle des variants (SnpEff)
 ==============================================
-Pipeline terminé avec succès : Mon Nov 30 10:39:20 EST 2026
-  Fichiers intermédiaires : /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/output
-  Résultats importants    : /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/results
-  Fichier journal (log)   : /Users/olivier_v/Desktop/Devoir_BVG_7003/Devoir_2/results/pipeline.log
+Pipeline terminé avec succès : Tue Dec  1 09:54:48 EST 2026
+  Fichiers intermédiaires : /Users/laura/BVG-7003/Devoir_2_BVG7003/output
+  Résultats importants    : /Users/laura/BVG-7003/Devoir_2_BVG7003/results
+  Fichier journal (log)   : /Users/laura/BVG-7003/Devoir_2_BVG7003/results/pipeline.log
