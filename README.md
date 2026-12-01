@@ -39,9 +39,9 @@ Devoir_2_BVG7003/
 │   ├── bam/
 │   ├── unknown.fq
 │   └── variants.bcf
-└── results/                  # Résultats finaux (exemples de sortie inclus sur GitHub)
-    ├── fastqc_raw/
-    ├── fastqc_trimmed/
+└── results/                  # Résultats finaux
+    ├── fastqc_raw/           # Généré localement (ignoré par Git)
+    ├── fastqc_trimmed/       # Généré localement (ignoré par Git)
     ├── pipeline.log
     ├── variants.vcf
     ├── variants.ann.vcf
